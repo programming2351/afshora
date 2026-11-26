@@ -1,0 +1,2680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFSHORA | أفشورا — نقل العفش، سوق المستعمل وتأجير السيارات في الأحساء والهفوف</title>
+  <meta name="description" content="AFSHORA (أفشورا) - خدمات نقل الأثاث والمكاتب، التغليف، شراء وبيع الأثاث والأجهزة المستعملة والسكراب، وتأجير السيارات في الأحساء والهفوف والمملكة العربية السعودية." />
+
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F172A',
+              dark: '#090E1A',
+              light: '#1E293B',
+            },
+            tealbrand: {
+              DEFAULT: '#0D9488',
+              dark: '#0F766E',
+              light: '#14B8A6',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              light: '#F59E0B',
+              dark: '#B45309',
+            },
+            wa: {
+              DEFAULT: '#25D366',
+              dark: '#1EBE57',
+            },
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.07)',
+            gold: '0 8px 25px -6px rgba(217, 119, 6, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Dynamic Font Family based on Document Direction */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Clean horizontal scrollbars for carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Floating WhatsApp Pulse */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-pulse {
+      animation: waPulse 2.2s infinite;
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-800 antialiased selection:bg-tealbrand selection:text-white pb-20 md:pb-0">
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER (No native alert/confirm)
+       ===================================================================== -->
+  <div id="toast-container" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-md pointer-events-none"></div>
+
+  <!-- =====================================================================
+       1. TOP BAR & STICKY HEADER WITH PROMINENT [ العربية | English ] SWITCH
+       ===================================================================== -->
+  <header id="main-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <!-- Top Bar (Always visible on Mobile, Tablet & Desktop so the Language Switch is immediately accessible) -->
+    <div class="bg-navy text-slate-200 text-xs py-2 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
+        <!-- Left/Start: Location & Phone -->
+        <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+          <span class="hidden md:flex items-center gap-1.5 truncate">
+            <i class="fa-solid fa-location-dot text-gold-light"></i>
+            <span data-i18n="topLocation">الأحساء والهفوف، المملكة العربية السعودية</span>
+          </span>
+          <a href="#" class="js-call-link hover:text-gold-light transition flex items-center gap-1.5 font-bold whitespace-nowrap" dir="ltr">
+            <i class="fa-solid fa-phone text-tealbrand-light"></i>
+            <span class="js-display-phone">+966 50 000 0000</span>
+          </a>
+        </div>
+
+        <!-- Right/End: Prominent Segmented Language Switcher [ العربية | English ] -->
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+          <a href="#" class="js-wa-general hidden sm:inline-flex items-center gap-1.5 hover:text-wa transition font-semibold">
+            <i class="fa-brands fa-whatsapp text-wa text-sm"></i>
+            <span data-i18n="topWaText">تواصل عبر واتساب</span>
+          </a>
+
+          <!-- Segmented Language Toggle Switch -->
+          <div class="inline-flex items-center bg-navy-light p-0.5 rounded-full border border-white/15 shadow-inner" role="group" aria-label="Language Switcher">
+            <span class="px-2 text-gold-light hidden xs:inline-block" aria-hidden="true">
+              <i class="fa-solid fa-globe text-xs"></i>
+            </span>
+            <button type="button" id="btn-lang-ar" onclick="setLanguage('ar')"
+                    class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-gold text-white shadow-sm">
+              العربية
+            </button>
+            <button type="button" id="btn-lang-en" onclick="setLanguage('en')"
+                    class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white">
+              English
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 sm:gap-3 group">
+          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-navy to-tealbrand-dark flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-truck-fast text-gold-light text-lg md:text-xl"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl md:text-2xl font-black tracking-tight text-navy">AFSHORA</span>
+              <span class="text-tealbrand font-extrabold text-sm md:text-base">| أفشورا</span>
+            </div>
+            <p class="text-[10px] md:text-xs text-slate-500 font-semibold" data-i18n="brandTagline">نقل عفش • سوق مستعمل • تأجير سيارات</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-bold text-slate-700">
+          <a href="#home" class="hover:text-tealbrand transition" data-i18n="navHome">الرئيسية</a>
+          <a href="#services" class="hover:text-tealbrand transition" data-i18n="navServices">خدماتنا</a>
+          <a href="#sliders" class="hover:text-tealbrand transition" data-i18n="navOffers">العروض</a>
+          <a href="#marketplace" class="hover:text-tealbrand transition" data-i18n="navMarketplace">سوق المستعمل</a>
+          <a href="#we-buy" class="hover:text-tealbrand transition" data-i18n="navWeBuy">نشتري المستعمل</a>
+          <a href="#car-rental" class="hover:text-tealbrand transition" data-i18n="navCars">تأجير السيارات</a>
+          <a href="#gallery" class="hover:text-tealbrand transition" data-i18n="navGallery">المعرض</a>
+          <a href="#reviews" class="hover:text-tealbrand transition" data-i18n="navReviews">آراء العملاء</a>
+          <a href="#contact" class="hover:text-tealbrand transition" data-i18n="navContact">اتصل بنا</a>
+        </nav>
+
+        <!-- Actions: Quick WhatsApp CTA + Mobile Menu Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#" class="js-wa-general hidden sm:inline-flex items-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span data-i18n="navWaBtn">احجز عبر واتساب</span>
+          </a>
+
+          <button type="button" onclick="toggleMobileMenu(true)" class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy transition cursor-pointer" aria-label="Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[70] hidden">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-navy/60 modal-backdrop"></div>
+    <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-lg bg-navy flex items-center justify-center">
+              <i class="fa-solid fa-truck-fast text-gold-light"></i>
+            </div>
+            <span class="font-black text-navy text-lg">AFSHORA</span>
+          </div>
+          <button type="button" onclick="toggleMobileMenu(false)" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+
+        <nav class="mt-5 flex flex-col gap-1.5 text-sm font-bold text-slate-700">
+          <a href="#home" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-house w-5 text-tealbrand"></i><span data-i18n="navHome">الرئيسية</span></a>
+          <a href="#services" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-boxes-packing w-5 text-tealbrand"></i><span data-i18n="navServices">خدماتنا</span></a>
+          <a href="#sliders" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-tags w-5 text-tealbrand"></i><span data-i18n="navOffers">العروض</span></a>
+          <a href="#marketplace" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-couch w-5 text-tealbrand"></i><span data-i18n="navMarketplace">سوق المستعمل</span></a>
+          <a href="#we-buy" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-recycle w-5 text-tealbrand"></i><span data-i18n="navWeBuy">نشتري المستعمل</span></a>
+          <a href="#car-rental" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-car w-5 text-tealbrand"></i><span data-i18n="navCars">تأجير السيارات</span></a>
+          <a href="#gallery" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-images w-5 text-tealbrand"></i><span data-i18n="navGallery">المعرض</span></a>
+          <a href="#reviews" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-star w-5 text-tealbrand"></i><span data-i18n="navReviews">آراء العملاء</span></a>
+          <a href="#contact" onclick="toggleMobileMenu(false)" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 hover:text-tealbrand transition flex items-center gap-3"><i class="fa-solid fa-envelope w-5 text-tealbrand"></i><span data-i18n="navContact">اتصل بنا</span></a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-slate-100 space-y-2.5">
+        <a href="#" class="js-wa-general w-full flex items-center justify-center gap-2 bg-wa hover:bg-wa-dark text-white font-bold py-3 rounded-xl shadow-sm">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span data-i18n="topWaText">تواصل عبر واتساب</span>
+        </a>
+        <a href="#" class="js-call-link w-full flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-xl" dir="ltr">
+          <i class="fa-solid fa-phone text-gold-light"></i>
+          <span class="js-display-phone">+966 50 000 0000</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. HERO BANNER
+       ===================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-navy text-white">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
+           onerror="this.src='https://placehold.co/1920x900/0F172A/D97706?text=AFSHORA+Al-Ahsa'"
+           alt="AFSHORA Services"
+           class="w-full h-full object-cover opacity-20" />
+      <div class="absolute inset-0 bg-gradient-to-br from-navy-dark/95 via-navy/90 to-tealbrand-dark/70"></div>
+    </div>
+
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-tealbrand/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-gold-light text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-shield-halved text-tealbrand-light"></i>
+            <span data-i18n="heroBadge">شريكك الموثوق في الأحساء والهفوف والمملكة</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight" data-i18n="heroTitle">
+            نقل العفش والمكاتب، سوق المستعمل، وتأجير السيارات — <span class="text-gold-light">باحترافية وأمان</span>
+          </h1>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="heroSubtitle">
+            في أفشورا (AFSHORA) نقدم حلولاً متكاملة لنقل المنازل والمكاتب مع الفك والتركيب والتغليف الآمن، بالإضافة إلى شراء وبيع الأثاث والأجهزة المستعملة والسكراب، وتأجير أحدث السيارات بأفضل الأسعار.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+            <a href="#" class="js-wa-quote inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-dark text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg hover:-translate-y-0.5 transition">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span data-i18n="heroCtaWa">احجز عبر واتساب</span>
+            </a>
+            <a href="#" class="js-call-link inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-dark text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-gold hover:-translate-y-0.5 transition">
+              <i class="fa-solid fa-phone"></i>
+              <span data-i18n="callNow">اتصل الآن</span>
+            </a>
+            <a href="#marketplace" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm sm:text-base px-5 py-3.5 rounded-xl transition">
+              <i class="fa-solid fa-store text-tealbrand-light"></i>
+              <span data-i18n="heroCtaMarket">سوق المستعمل</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-gold-light">500+</p>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="statMoves">عملية نقل ناجحة</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-tealbrand-light">24/7</p>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="statSupport">خدمة واستجابة فورية</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-gold-light">100%</p>
+              <p class="text-xs sm:text-sm text-slate-300 font-medium" data-i18n="statCoverage">تغطية الأحساء والمملكة</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Showcase Card -->
+        <div class="lg:col-span-5 hidden lg:block">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/800x600/0F172A/14B8A6?text=AFSHORA+Team'"
+                 alt="AFSHORA Moving Team"
+                 class="w-full h-72 object-cover rounded-2xl mb-4" />
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-navy-dark/75 rounded-2xl p-3.5 border border-white/10 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-tealbrand/20 text-tealbrand-light flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-300" data-i18n="heroCard1Sub">تغليف وحماية</p>
+                  <p class="text-sm font-bold text-white" data-i18n="heroCard1Title">فك وتركيب احترافي</p>
+                </div>
+              </div>
+              <div class="bg-navy-dark/75 rounded-2xl p-3.5 border border-white/10 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-300" data-i18n="heroCard2Sub">أعلى الأسعار</p>
+                  <p class="text-sm font-bold text-white" data-i18n="heroCard2Title">شراء فوري للمستعمل</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. QUICK CATEGORIES STRIP
+       ===================================================================== -->
+  <section class="relative -mt-8 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-4 sm:p-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="#services" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-slate-50 hover:bg-navy hover:text-white transition">
+          <div class="w-11 h-11 rounded-xl bg-tealbrand/15 text-tealbrand group-hover:bg-tealbrand group-hover:text-white flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold" data-i18n="quickServices">خدمات النقل</span>
+        </a>
+
+        <button type="button" onclick="jumpToMarketCategory('sofa')" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-slate-50 hover:bg-navy hover:text-white transition cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold group-hover:bg-gold group-hover:text-white flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-couch"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold" data-i18n="quickFurniture">أثاث مستعمل</span>
+        </button>
+
+        <button type="button" onclick="jumpToMarketCategory('electronics')" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-slate-50 hover:bg-navy hover:text-white transition cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-tealbrand/15 text-tealbrand group-hover:bg-tealbrand group-hover:text-white flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-snowflake"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold" data-i18n="quickElectronics">أجهزة وإلكترونيات</span>
+        </button>
+
+        <a href="#we-buy" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-slate-50 hover:bg-navy hover:text-white transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold group-hover:bg-gold group-hover:text-white flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-recycle"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold" data-i18n="quickScrap">شراء السكراب</span>
+        </a>
+
+        <button type="button" onclick="jumpToOffers()" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-amber-50 hover:bg-gold hover:text-white transition cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-gold text-white group-hover:bg-white group-hover:text-gold flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-gold-dark group-hover:text-white" data-i18n="quickOffers">عروض خاصة</span>
+        </button>
+
+        <a href="#car-rental" class="group flex flex-col items-center text-center p-3.5 rounded-2xl bg-slate-50 hover:bg-navy hover:text-white transition">
+          <div class="w-11 h-11 rounded-xl bg-tealbrand/15 text-tealbrand group-hover:bg-tealbrand group-hover:text-white flex items-center justify-center text-lg mb-2 transition">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <span class="text-xs sm:text-sm font-bold" data-i18n="quickCarRental">تأجير السيارات</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. OUR SERVICES (8 Category-Wise Services with Filter Tabs)
+       ===================================================================== -->
+  <section id="services" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand-dark font-bold text-xs sm:text-sm mb-3" data-i18n="servicesBadge">خدماتنا المتكاملة</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-navy mb-3" data-i18n="servicesTitle">8 خدمات احترافية تحت سقف واحد</h2>
+      <p class="text-slate-600 text-sm sm:text-base" data-i18n="servicesSubtitle">نقدم حلول النقل، التغليف، شراء وبيع المستعمل والسكراب، وتأجير السيارات في الأحساء والهفوف وجميع مناطق المملكة.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+      <button type="button" onclick="filterServices('all')" data-tab="all" class="service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-navy text-white shadow-sm" data-i18n="tabAllServices">جميع الخدمات (8)</button>
+      <button type="button" onclick="filterServices('moving')" data-tab="moving" class="service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-tealbrand" data-i18n="tabMoving">النقل والتغليف</button>
+      <button type="button" onclick="filterServices('marketplace')" data-tab="marketplace" class="service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-tealbrand" data-i18n="tabBuySell">شراء وبيع المستعمل والسكراب</button>
+      <button type="button" onclick="filterServices('rental')" data-tab="rental" class="service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-tealbrand" data-i18n="tabRental">تأجير السيارات</button>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- =====================================================================
+       5. PRODUCT SLIDERS (Featured, New Arrivals, Special Offers, Best Deals)
+       ===================================================================== -->
+  <section id="sliders" class="py-16 md:py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark font-bold text-xs sm:text-sm mb-2" data-i18n="slidersBadge">تشكيلة مختارة</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="slidersTitle">أبرز المنتجات والعروض الحصرية</h2>
+        </div>
+
+        <!-- Slider Category Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchSliderTab('featured')" data-slider="featured" class="slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-navy text-white transition cursor-pointer" data-i18n="sliderFeatured">منتجات مختارة</button>
+          <button type="button" onclick="switchSliderTab('new')" data-slider="new" class="slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="sliderNew">وصل حديثاً</button>
+          <button type="button" onclick="switchSliderTab('offers')" data-slider="offers" class="slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="sliderOffers">عروض خاصة 🔥</button>
+          <button type="button" onclick="switchSliderTab('deals')" data-slider="deals" class="slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="sliderDeals">أفضل الصفقات</button>
+        </div>
+      </div>
+
+      <!-- Slider Controls + Track (Pauses autoplay on hover) -->
+      <div id="slider-wrapper" onmouseenter="pauseSliderAutoplay()" onmouseleave="startSliderAutoplay()">
+        <div class="flex items-center justify-end gap-2 mb-4">
+          <button type="button" onclick="slideProducts(-1)" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-navy hover:text-white text-navy flex items-center justify-center transition shadow-sm cursor-pointer" aria-label="Previous">
+            <i class="fa-solid fa-chevron-right rtl:rotate-0 ltr:rotate-180"></i>
+          </button>
+          <button type="button" onclick="slideProducts(1)" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-navy hover:text-white text-navy flex items-center justify-center transition shadow-sm cursor-pointer" aria-label="Next">
+            <i class="fa-solid fa-chevron-left rtl:rotate-0 ltr:rotate-180"></i>
+          </button>
+        </div>
+
+        <div id="product-slider-track" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. USED PRODUCTS MARKETPLACE
+       ===================================================================== -->
+  <section id="marketplace" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand-dark font-bold text-xs sm:text-sm mb-3" data-i18n="marketBadge">سوق أفشورا للمستعمل</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-navy mb-3" data-i18n="marketTitle">سوق المنتجات المستعملة</h2>
+      <p class="text-slate-600 text-sm sm:text-base" data-i18n="marketSubtitle">ابحث باسم المنتج أو الرقم التعريفي، وفلتر حسب الفئة والحالة والتوفر — تواصل معنا عبر واتساب أو الاتصال لمعرفة السعر والطلب.</p>
+    </div>
+
+    <!-- Search, Condition & Availability Filter Bar (No Price Slider) -->
+    <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-4 sm:p-5 mb-8 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+        <!-- Search Input -->
+        <div class="md:col-span-5 relative">
+          <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 rtl:right-4 ltr:left-4 text-slate-400"></i>
+          <input id="market-search" type="text" oninput="renderMarketplace()"
+                 class="w-full rtl:pr-11 rtl:pl-4 ltr:pl-11 ltr:pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm"
+                 data-i18n-placeholder="searchPlaceholder"
+                 placeholder="ابحث بالاسم أو رقم المنتج (مثال: AF-101)..." />
+        </div>
+
+        <!-- Condition Filter -->
+        <div class="md:col-span-3">
+          <select id="market-condition" onchange="renderMarketplace()" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:outline-none text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
+            <option value="all" data-i18n="condAll">كل الحالات (جديد ومستعمل)</option>
+            <option value="new" data-i18n="condNew">جديد</option>
+            <option value="excellent" data-i18n="condExcellent">مستعمل — ممتاز</option>
+            <option value="good" data-i18n="condGood">مستعمل — جيد</option>
+            <option value="repair" data-i18n="condRepair">يحتاج صيانة</option>
+          </select>
+        </div>
+
+        <!-- Availability Filter -->
+        <div class="md:col-span-2">
+          <select id="market-availability" onchange="renderMarketplace()" class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:outline-none text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
+            <option value="all" data-i18n="availAll">كل التوفر</option>
+            <option value="available" data-i18n="available">متوفر</option>
+            <option value="sold" data-i18n="sold">تم البيع</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="md:col-span-2">
+          <button type="button" onclick="resetMarketplaceFilters()" class="w-full px-3 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span data-i18n="resetFilters">إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="setMarketCategory('all')" data-cat="all" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer" data-i18n="catAll">الكل</button>
+        <button type="button" onclick="setMarketCategory('sofa')" data-cat="sofa" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catSofa">كنب ومجالس</button>
+        <button type="button" onclick="setMarketCategory('bedroom')" data-cat="bedroom" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catBedroom">غرف نوم</button>
+        <button type="button" onclick="setMarketCategory('appliances')" data-cat="appliances" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catAppliances">أجهزة منزلية</button>
+        <button type="button" onclick="setMarketCategory('electronics')" data-cat="electronics" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catElectronics">إلكترونيات</button>
+        <button type="button" onclick="setMarketCategory('office')" data-cat="office" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catOffice">أثاث مكتبي</button>
+        <button type="button" onclick="setMarketCategory('kitchen')" data-cat="kitchen" class="market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="catKitchenOther">مطابخ وأخرى</button>
+      </div>
+    </div>
+
+    <!-- Marketplace Product Grid -->
+    <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="marketplace-empty" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-100">
+      <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+      <p class="text-slate-600 font-bold" data-i18n="noProductsFound">لم يتم العثور على منتجات مطابقة لبحثك.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. WE BUY USED ITEMS & SCRAP
+       ===================================================================== -->
+  <section id="we-buy" class="py-16 md:py-20 bg-gradient-to-br from-navy-dark via-navy to-tealbrand-dark text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-72 h-72 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-gold-light font-bold text-xs sm:text-sm" data-i18n="weBuyBadge">نشتري بأعلى سعر</span>
+          <h2 class="text-2xl sm:text-4xl font-black leading-tight" data-i18n="weBuyTitle">نشتري الأثاث المستعمل والأجهزة والسكراب</h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed" data-i18n="weBuySubtitle">
+            في أفشورا نشتري جميع أنواع الأثاث المستعمل، المكيفات، الأجهزة الكهربائية، الألمنيوم والسكراب في الأحساء والهفوف مع تقييم فوري ودفع نقدي واستلام من باب منزلك.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#" class="js-wa-sell inline-flex items-center gap-2.5 bg-wa hover:bg-wa-dark text-white font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span data-i18n="weBuyCta">بع عبر واتساب (أرسل صورة)</span>
+            </a>
+            <a href="#" class="js-call-link inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-5 py-3.5 rounded-xl transition">
+              <i class="fa-solid fa-phone text-gold-light"></i>
+              <span data-i18n="callNow">اتصل الآن</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-bed"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="buyCard1Title">الأثاث المستعمل</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="buyCard1Desc">غرف نوم، كنب ومجالس، طاولات وكراسي، دواليب، أثاث مكتبي ومطابخ.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-xl bg-tealbrand/30 text-tealbrand-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-plug-circle-bolt"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="buyCard2Title">الأجهزة والمكيفات</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="buyCard2Desc">مكيفات سبليت وشباك، ثلاجات، غسالات، أفران وجميع الأجهزة الكهربائية.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition">
+            <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="buyCard3Title">الألمنيوم والسكراب</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="buyCard3Desc">شراء الألمنيوم المستعمل، المعادن، الخردة والمواد القابلة لإعادة التدوير.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. CAR RENTAL SECTION (Filterable Cards + Direct Booking Form)
+       ===================================================================== -->
+  <section id="car-rental" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand-dark font-bold text-xs sm:text-sm mb-2" data-i18n="carsBadge">أسطول أفشورا</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy" data-i18n="carsTitle">خدمة تأجير السيارات</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2" data-i18n="carsSubtitle">سيارات حديثة ونظيفة للإيجار اليومي والأسبوعي والشهري — احجز مباشرة عبر واتساب بدون دفع إلكتروني.</p>
+      </div>
+
+      <!-- Car Category Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filterCars('all')" data-carcat="all" class="car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer" data-i18n="carAll">الكل</button>
+        <button type="button" onclick="filterCars('sedan')" data-carcat="sedan" class="car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-tealbrand transition cursor-pointer" data-i18n="carSedan">سيدان</button>
+        <button type="button" onclick="filterCars('suv')" data-carcat="suv" class="car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-tealbrand transition cursor-pointer" data-i18n="carSuv">دفع رباعي SUV</button>
+        <button type="button" onclick="filterCars('van')" data-carcat="van" class="car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-tealbrand transition cursor-pointer" data-i18n="carVan">فان نقل</button>
+      </div>
+    </div>
+
+    <!-- Cars Grid -->
+    <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"></div>
+
+    <!-- Embedded Car Rental Request Form -->
+    <div id="car-booking-form-box" class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8 max-w-4xl mx-auto">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-tealbrand/15 text-tealbrand flex items-center justify-center text-xl">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-navy" data-i18n="carModalTitle">نموذج طلب تأجير سيارة</h3>
+          <p class="text-xs sm:text-sm text-slate-500" data-i18n="carModalSub">لا يتطلب دفع إلكتروني — أرسل تفاصيل الحجز مباشرة إلى واتساب لتأكيد التوفر.</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleCarRentalSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelName">الاسم الكامل *</label>
+          <input id="rent-name" type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" data-i18n-placeholder="phName" placeholder="اكتب اسمك" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPhone">رقم الجوال *</label>
+          <input id="rent-phone" type="tel" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" placeholder="05X XXX XXXX" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelSelectCar">السيارة المختارة *</label>
+          <select id="rent-car" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm font-semibold"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPickupDate">تاريخ الاستلام *</label>
+          <input id="rent-start" type="date" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelReturnDate">تاريخ الإرجاع *</label>
+          <input id="rent-end" type="date" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelNotes">ملاحظات إضافية</label>
+          <textarea id="rent-notes" rows="2" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" data-i18n-placeholder="phNotes" placeholder="موقع الاستلام أو أي طلبات إضافية..."></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="w-full bg-wa hover:bg-wa-dark text-white font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="btnSubmitRent">إرسال طلب الحجز عبر واتساب</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. PHOTO & VIDEO GALLERY
+       ===================================================================== -->
+  <section id="gallery" class="py-16 md:py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark font-bold text-xs sm:text-sm mb-2" data-i18n="galleryBadge">أعمالنا على أرض الواقع</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy mb-2" data-i18n="galleryTitle">معرض الصور والفيديو</h2>
+        <p class="text-slate-600 text-sm sm:text-base" data-i18n="gallerySubtitle">شاهد جودة التغليف، نقل المنازل والمكاتب، الترتيب قبل وبعد، المنتجات المستعملة، والسيارات.</p>
+      </div>
+
+      <!-- Gallery Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        <button type="button" onclick="filterGallery('all')" data-gcat="all" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer" data-i18n="galAll">الكل</button>
+        <button type="button" onclick="filterGallery('home')" data-gcat="home" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galHome">نقل منازل</button>
+        <button type="button" onclick="filterGallery('office')" data-gcat="office" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galOffice">نقل مكاتب</button>
+        <button type="button" onclick="filterGallery('packing')" data-gcat="packing" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galPacking">التغليف</button>
+        <button type="button" onclick="filterGallery('before-after')" data-gcat="before-after" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galBeforeAfter">قبل وبعد</button>
+        <button type="button" onclick="filterGallery('products')" data-gcat="products" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galProducts">منتجات مستعملة</button>
+        <button type="button" onclick="filterGallery('cars')" data-gcat="cars" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galCars">السيارات</button>
+        <button type="button" onclick="filterGallery('videos')" data-gcat="videos" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-i18n="galVideos">فيديوهات وريلز</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. CUSTOMER REVIEWS
+       ===================================================================== -->
+  <section id="reviews" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand-dark font-bold text-xs sm:text-sm mb-2" data-i18n="reviewsBadge">ثقة عملائنا</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy" data-i18n="reviewsTitle">آراء وتقييمات العملاء</h2>
+      </div>
+      <button type="button" onclick="openModal('review-modal')" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-white font-extrabold px-5 py-3 rounded-xl shadow-sm transition cursor-pointer shrink-0">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span data-i18n="addReviewBtn">أضف تقييمك</span>
+      </button>
+    </div>
+
+    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- =====================================================================
+       11. WHY CHOOSE AFSHORA & SERVICE AREAS
+       ===================================================================== -->
+  <section class="py-16 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="whyTitle">لماذا يختار العملاء أفشورا (AFSHORA)؟</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-6 rounded-2xl bg-surface border border-slate-100 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-tealbrand-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="font-bold text-navy text-lg mb-2" data-i18n="why1Title">فريق محترف ومدرب</h3>
+            <p class="text-sm text-slate-600" data-i18n="why1Desc">عمالة متخصصة في فك وتركيب وتغليف الأثاث بعناية فائقة دون أي خدوش.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-slate-100 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-gold-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="font-bold text-navy text-lg mb-2" data-i18n="why2Title">سرعة والتزام بالمواعيد</h3>
+            <p class="text-sm text-slate-600" data-i18n="why2Desc">نصل إليك في الوقت المحدد مع استجابة فورية عبر واتساب والاتصال.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-slate-100 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-tealbrand-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-tags"></i>
+            </div>
+            <h3 class="font-bold text-navy text-lg mb-2" data-i18n="why3Title">أسعار شفافة وتنافسية</h3>
+            <p class="text-sm text-slate-600" data-i18n="why3Desc">عروض أسعار واضحة بدون رسوم خفية، وتقييم عادل عند شراء المستعمل.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-surface border border-slate-100 text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-gold-light flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h3 class="font-bold text-navy text-lg mb-2" data-i18n="why4Title">حلول شاملة ومتنوعة</h3>
+            <p class="text-sm text-slate-600" data-i18n="why4Desc">من النقل والتغليف إلى سوق المستعمل وتأجير السيارات في مكان واحد.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Areas -->
+      <div class="bg-navy rounded-3xl p-6 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center lg:text-start">
+          <h3 class="text-xl sm:text-2xl font-black flex items-center justify-center lg:justify-start gap-2.5">
+            <i class="fa-solid fa-map-location-dot text-gold-light"></i>
+            <span data-i18n="areasTitle">مناطق تغطية خدماتنا</span>
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base" data-i18n="areasSubtitle">نغطي جميع أحياء الأحساء والهفوف والمبرز والمنطقة الشرقية، مع توفر النقل بين مدن المملكة حسب التوفر.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 font-bold text-sm" data-i18n="areaAhsa">الأحساء</span>
+          <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 font-bold text-sm" data-i18n="areaHofuf">الهفوف</span>
+          <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 font-bold text-sm" data-i18n="areaDammam">الدمام</span>
+          <span class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 font-bold text-sm" data-i18n="areaRiyadh">الرياض</span>
+          <span class="px-4 py-2 rounded-xl bg-tealbrand/30 border border-tealbrand-light/40 text-tealbrand-light font-bold text-sm" data-i18n="areaKsa">جميع مناطق المملكة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       12. ABOUT US & CONTACT INQUIRY FORM
+       ===================================================================== -->
+  <section id="contact" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- About & Direct Contact -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-tealbrand/10 text-tealbrand-dark font-bold text-xs sm:text-sm mb-2" data-i18n="contactBadge">من نحن وتواصل معنا</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy mb-3" data-i18n="aboutTitle">مؤسسة أفشورا (AFSHORA)</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="aboutDesc">
+            نحن مؤسسة رائدة في الأحساء والهفوف نقدم خدمات نقل الأثاث والمكاتب والتغليف الاحترافي، بالإضافة إلى منصة موثوقة لبيع وشراء الأثاث والأجهزة المستعملة والسكراب وخدمة تأجير السيارات. هدفنا راحتك وتوفير وقتك بأعلى جودة.
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          <a href="#" class="js-call-link flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-card hover:border-tealbrand transition">
+            <div class="w-12 h-12 rounded-xl bg-navy text-gold-light flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-bold" data-i18n="contactPhoneLabel">اتصال مباشر</p>
+              <p class="text-base font-extrabold text-navy js-display-phone" dir="ltr">+966 50 000 0000</p>
+            </div>
+          </a>
+
+          <a href="#" class="js-wa-general flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-card hover:border-wa transition">
+            <div class="w-12 h-12 rounded-xl bg-wa text-white flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-bold" data-i18n="contactWaLabel">محادثة واتساب فورية</p>
+              <p class="text-base font-extrabold text-navy js-display-phone" dir="ltr">+966 50 000 0000</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-tealbrand/15 text-tealbrand-dark flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-bold" data-i18n="contactEmailLabel">البريد الإلكتروني</p>
+              <p class="text-base font-bold text-navy js-display-email">info@afshora.com</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-100 shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-bold" data-i18n="contactLocLabel">الموقع</p>
+              <p class="text-sm sm:text-base font-bold text-navy" data-i18n="topLocation">الأحساء والهفوف، المملكة العربية السعودية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Inquiry Form -->
+      <div class="lg:col-span-7 bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8">
+        <h3 class="text-xl sm:text-2xl font-black text-navy mb-2" data-i18n="formTitle">أرسل طلبك أو استفسارك</h3>
+        <p class="text-slate-500 text-sm mb-6" data-i18n="formSubtitle">املأ البيانات أدناه وسيتم تحويل طلبك مباشرة إلى واتساب لخدمتك فوراً.</p>
+
+        <form id="contact-inquiry-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelName">الاسم الكامل *</label>
+              <input id="inq-name" type="text" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" data-i18n-placeholder="phName" placeholder="اكتب اسمك" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPhone">رقم الجوال *</label>
+              <input id="inq-phone" type="tel" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" placeholder="05X XXX XXXX" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelService">اختر الخدمة *</label>
+            <select id="inq-service" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm font-semibold"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelPhoto">إرفاق صورة (اختياري — يمكنك إرسال الصور مباشرة داخل محادثة واتساب)</label>
+            <input id="inq-photo" type="file" accept="image/*" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 file:me-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-navy file:text-white file:font-bold file:cursor-pointer" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="labelMessage">تفاصيل الطلب *</label>
+            <textarea id="inq-message" rows="4" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:bg-white focus:outline-none text-sm" data-i18n-placeholder="phMessage" placeholder="اكتب تفاصيل الموقع، نوع الأثاث، أو استفسارك..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-wa hover:bg-wa-dark text-white font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2.5 cursor-pointer text-sm sm:text-base">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span data-i18n="btnSendWa">إرسال الطلب عبر واتساب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       13. FOOTER + FLOATING WHATSAPP + MOBILE STICKY BOTTOM BAR
+       ===================================================================== -->
+  <footer class="bg-navy-dark text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand flex items-center justify-center text-white">
+              <i class="fa-solid fa-truck-fast text-lg"></i>
+            </div>
+            <div>
+              <span class="text-xl font-black text-white">AFSHORA</span>
+              <span class="text-gold-light font-bold text-sm"> | أفشورا</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footerDesc">
+            شريكك الموثوق في الأحساء والهفوف لخدمات نقل العفش والمكاتب، التغليف، بيع وشراء المستعمل والسكراب، وتأجير السيارات.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="footerQuickLinks">روابط سريعة</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-gold-light transition" data-i18n="navHome">الرئيسية</a></li>
+            <li><a href="#services" class="hover:text-gold-light transition" data-i18n="navServices">خدماتنا</a></li>
+            <li><a href="#marketplace" class="hover:text-gold-light transition" data-i18n="navMarketplace">سوق المستعمل</a></li>
+            <li><a href="#car-rental" class="hover:text-gold-light transition" data-i18n="navCars">تأجير السيارات</a></li>
+            <li><a href="#gallery" class="hover:text-gold-light transition" data-i18n="navGallery">المعرض</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="footerServices">أبرز الخدمات</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-gold-light transition" data-i18n="quickServices">نقل المنازل والمكاتب</a></li>
+            <li><a href="#marketplace" class="hover:text-gold-light transition" data-i18n="quickFurniture">أثاث مستعمل</a></li>
+            <li><a href="#marketplace" class="hover:text-gold-light transition" data-i18n="quickElectronics">أجهزة وإلكترونيات</a></li>
+            <li><a href="#we-buy" class="hover:text-gold-light transition" data-i18n="quickScrap">شراء الألمنيوم والسكراب</a></li>
+            <li><a href="#car-rental" class="hover:text-gold-light transition" data-i18n="quickCarRental">تأجير السيارات</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-4" data-i18n="navContact">اتصل بنا</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-location-dot text-gold-light"></i>
+              <span data-i18n="topLocation">الأحساء والهفوف، المملكة العربية السعودية</span>
+            </li>
+            <li>
+              <a href="#" class="js-call-link flex items-center gap-2.5 hover:text-gold-light transition" dir="ltr">
+                <i class="fa-solid fa-phone text-tealbrand-light"></i>
+                <span class="js-display-phone">+966 50 000 0000</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="js-wa-general flex items-center gap-2.5 hover:text-wa transition">
+                <i class="fa-brands fa-whatsapp text-wa text-base"></i>
+                <span data-i18n="topWaText">تواصل عبر واتساب</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p data-i18n="footerCopy">© 2026 AFSHORA (أفشورا). جميع الحقوق محفوظة.</p>
+        <p data-i18n="footerRegion">الأحساء • الهفوف • المملكة العربية السعودية</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Desktop/Tablet) -->
+  <a href="#" class="js-wa-general hidden md:flex fixed bottom-6 rtl:left-6 ltr:right-6 z-40 items-center gap-2.5 bg-wa hover:bg-wa-dark text-white font-bold px-4 py-3.5 rounded-full shadow-xl wa-pulse transition">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+    <span class="text-sm" data-i18n="floatWa">واتساب</span>
+  </a>
+
+  <!-- Mobile Sticky Bottom Contact Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-3 py-2.5 grid grid-cols-2 gap-2.5">
+    <a href="#" class="js-call-link flex items-center justify-center gap-2 bg-navy text-white font-bold py-3 rounded-xl text-sm">
+      <i class="fa-solid fa-phone text-gold-light"></i>
+      <span data-i18n="callNow">اتصل الآن</span>
+    </a>
+    <a href="#" class="js-wa-general flex items-center justify-center gap-2 bg-wa text-white font-bold py-3 rounded-xl text-sm">
+      <i class="fa-brands fa-whatsapp text-lg"></i>
+      <span data-i18n="floatWa">واتساب</span>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       MODALS: PRODUCT DETAILS, LIGHTBOX, REVIEW FORM
+       ===================================================================== -->
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+    <div onclick="closeModal('product-modal')" class="absolute inset-0 bg-navy/75 modal-backdrop"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7">
+      <button type="button" onclick="closeModal('product-modal')" class="absolute top-4 rtl:left-4 ltr:right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer z-10">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+    <div onclick="closeModal('lightbox-modal')" class="absolute inset-0 bg-navy-dark/90 modal-backdrop"></div>
+    <div class="relative max-w-4xl w-full bg-navy rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+      <button type="button" onclick="closeModal('lightbox-modal')" class="absolute top-3 rtl:left-3 ltr:right-3 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer z-10">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div id="lightbox-content"></div>
+    </div>
+  </div>
+
+  <!-- Add Review Modal -->
+  <div id="review-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+    <div onclick="closeModal('review-modal')" class="absolute inset-0 bg-navy/75 modal-backdrop"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8">
+      <button type="button" onclick="closeModal('review-modal')" class="absolute top-4 rtl:left-4 ltr:right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <h3 class="text-xl font-black text-navy mb-1" data-i18n="addReviewBtn">أضف تقييمك</h3>
+      <p class="text-xs text-slate-500 mb-5" data-i18n="reviewApprovalNote">سيتم نشر تقييمك في الموقع بعد مراجعة وموافقة الإدارة.</p>
+
+      <form onsubmit="handleReviewSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelReviewName">الاسم (اختياري)</label>
+          <input id="rev-name" type="text" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelRating">التقييم *</label>
+          <select id="rev-rating" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:outline-none text-sm font-bold text-gold-dark">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="labelReviewText">رأيك في خدماتنا *</label>
+          <textarea id="rev-comment" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-tealbrand focus:outline-none text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-xl transition cursor-pointer" data-i18n="btnSubmitReview">إرسال التقييم</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       CENTRAL CONTACT & PRICE VISIBILITY CONFIGURATION
+       Change your WhatsApp number, phone, or SHOW_PRICES in ONE place here
+       ===================================================================== */
+    const CONFIG = {
+      WHATSAPP_NUMBER: '966500000000',
+      DISPLAY_PHONE: '+966 50 000 0000',
+      EMAIL: 'info@afshora.com',
+      SHOW_PRICES: false
+    };
+
+    /* =====================================================================
+       APP STATE (Arabic 'ar' is ALWAYS the default if nothing is saved)
+       ===================================================================== */
+    let currentLang = 'ar';
+    let activeServiceTab = 'all';
+    let activeSliderTab = 'featured';
+    let activeMarketCategory = 'all';
+    let activeCarCategory = 'all';
+    let activeGalleryCategory = 'all';
+    let sliderAutoplayTimer = null;
+
+    /* =====================================================================
+       UTILITIES: WHATSAPP, CALL, MODALS, TOASTS
+       ===================================================================== */
+    function getWhatsAppUrl(message) {
+      return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getCallUrl() {
+      return `tel:+${CONFIG.WHATSAPP_NUMBER}`;
+    }
+
+    function getCallUrl() {
+      return `tel:+${CONFIG.whatsappNumber}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-navy text-white border-tealbrand-light' : 'bg-red-600 text-white border-red-400';
+      toast.className = `${bg} border-s-4 px-5 py-3.5 rounded-xl shadow-xl text-sm font-bold flex items-center gap-3 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-tealbrand-light' : 'fa-circle-exclamation'} text-lg"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleMobileMenu(show) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (show) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    /* =====================================================================
+       BILINGUAL DICTIONARY (ARABIC DEFAULT + ENGLISH SECONDARY)
+       ===================================================================== */
+    const I18N = {
+      ar: {
+        topLocation: "الأحساء والهفوف، المملكة العربية السعودية",
+        topWaText: "تواصل عبر واتساب",
+        brandTagline: "نقل عفش • سوق مستعمل • تأجير سيارات",
+        navHome: "الرئيسية",
+        navServices: "خدماتنا",
+        navOffers: "العروض",
+        navMarketplace: "سوق المستعمل",
+        navWeBuy: "نشتري المستعمل",
+        navCars: "تأجير السيارات",
+        navGallery: "المعرض",
+        navReviews: "آراء العملاء",
+        navContact: "اتصل بنا",
+        navWaBtn: "احجز عبر واتساب",
+        heroBadge: "شريكك الموثوق في الأحساء والهفوف والمملكة",
+        heroTitle: 'نقل العفش والمكاتب، سوق المستعمل، وتأجير السيارات — <span class="text-gold-light">باحترافية وأمان</span>',
+        heroSubtitle: "في أفشورا (AFSHORA) نقدم حلولاً متكاملة لنقل المنازل والمكاتب مع الفك والتركيب والتغليف الآمن، بالإضافة إلى شراء وبيع الأثاث والأجهزة المستعملة والسكراب، وتأجير أحدث السيارات بأفضل الأسعار.",
+        heroCtaWa: "احجز عبر واتساب",
+        heroCtaMarket: "سوق المستعمل",
+        callNow: "اتصل الآن",
+        statMoves: "عملية نقل ناجحة",
+        statSupport: "خدمة واستجابة فورية",
+        statCoverage: "تغطية الأحساء والمملكة",
+        heroCard1Sub: "تغليف وحماية",
+        heroCard1Title: "فك وتركيب احترافي",
+        heroCard2Sub: "أعلى الأسعار",
+        heroCard2Title: "شراء فوري للمستعمل",
+        quickServices: "خدمات النقل",
+        quickFurniture: "أثاث مستعمل",
+        quickElectronics: "أجهزة وإلكترونيات",
+        quickScrap: "شراء السكراب",
+        quickOffers: "عروض خاصة",
+        quickCarRental: "تأجير السيارات",
+        servicesBadge: "خدماتنا المتكاملة",
+        servicesTitle: "8 خدمات احترافية تحت سقف واحد",
+        servicesSubtitle: "نقدم حلول النقل، التغليف، شراء وبيع المستعمل والسكراب، وتأجير السيارات في الأحساء والهفوف وجميع مناطق المملكة.",
+        tabAllServices: "جميع الخدمات (8)",
+        tabMoving: "النقل والتغليف",
+        tabBuySell: "شراء وبيع المستعمل والسكراب",
+        tabRental: "تأجير السيارات",
+        slidersBadge: "تشكيلة مختارة",
+        slidersTitle: "أبرز المنتجات والعروض الحصرية",
+        sliderFeatured: "منتجات مختارة",
+        sliderNew: "وصل حديثاً",
+        sliderOffers: "عروض خاصة 🔥",
+        sliderDeals: "أفضل الصفقات",
+        marketBadge: "سوق أفشورا للمستعمل",
+        marketTitle: "سوق المنتجات المستعملة",
+        marketSubtitle: "ابحث باسم المنتج أو الرقم التعريفي، وفلتر حسب الفئة والحالة والتوفر — تواصل معنا عبر واتساب أو الاتصال لمعرفة السعر والطلب.",
+        searchPlaceholder: "ابحث بالاسم أو رقم المنتج (مثال: AF-101)...",
+        condAll: "كل الحالات (جديد ومستعمل)",
+        condNew: "جديد",
+        condExcellent: "مستعمل — ممتاز",
+        condGood: "مستعمل — جيد",
+        condRepair: "يحتاج صيانة",
+        availAll: "كل التوفر",
+        resetFilters: "إعادة ضبط",
+        catAll: "الكل",
+        catSofa: "كنب ومجالس",
+        catBedroom: "غرف نوم",
+        catAppliances: "أجهزة منزلية",
+        catElectronics: "إلكترونيات",
+        catOffice: "أثاث مكتبي",
+        catKitchenOther: "مطابخ وأخرى",
+        noProductsFound: "لم يتم العثور على منتجات مطابقة لبحثك.",
+        weBuyBadge: "نشتري بأعلى سعر",
+        weBuyTitle: "نشتري الأثاث المستعمل والأجهزة والسكراب",
+        weBuySubtitle: "في أفشورا نشتري جميع أنواع الأثاث المستعمل، المكيفات، الأجهزة الكهربائية، الألمنيوم والسكراب في الأحساء والهفوف مع تقييم فوري ودفع نقدي واستلام من باب منزلك.",
+        weBuyCta: "بع عبر واتساب (أرسل صورة)",
+        buyCard1Title: "الأثاث المستعمل",
+        buyCard1Desc: "غرف نوم، كنب ومجالس، طاولات وكراسي، دواليب، أثاث مكتبي ومطابخ.",
+        buyCard2Title: "الأجهزة والمكيفات",
+        buyCard2Desc: "مكيفات سبليت وشباك، ثلاجات، غسالات، أفران وجميع الأجهزة الكهربائية.",
+        buyCard3Title: "الألمنيوم والسكراب",
+        buyCard3Desc: "شراء الألمنيوم المستعمل، المعادن، الخردة والمواد القابلة لإعادة التدوير.",
+        carsBadge: "أسطول أفشورا",
+        carsTitle: "خدمة تأجير السيارات",
+        carsSubtitle: "سيارات حديثة ونظيفة للإيجار اليومي والأسبوعي والشهري — احجز مباشرة عبر واتساب بدون دفع إلكتروني.",
+        carAll: "الكل",
+        carSedan: "سيدان",
+        carSuv: "دفع رباعي SUV",
+        carVan: "فان نقل",
+        carModalTitle: "نموذج طلب تأجير سيارة",
+        carModalSub: "لا يتطلب دفع إلكتروني — أرسل تفاصيل الحجز مباشرة إلى واتساب لتأكيد التوفر.",
+        labelSelectCar: "السيارة المختارة *",
+        labelPickupDate: "تاريخ الاستلام *",
+        labelReturnDate: "تاريخ الإرجاع *",
+        labelNotes: "ملاحظات إضافية",
+        phNotes: "موقع الاستلام أو أي طلبات إضافية...",
+        btnSubmitRent: "إرسال طلب الحجز عبر واتساب",
+        galleryBadge: "أعمالنا على أرض الواقع",
+        galleryTitle: "معرض الصور والفيديو",
+        gallerySubtitle: "شاهد جودة التغليف، نقل المنازل والمكاتب، الترتيب قبل وبعد، المنتجات المستعملة، والسيارات.",
+        galAll: "الكل",
+        galHome: "نقل منازل",
+        galOffice: "نقل مكاتب",
+        galPacking: "التغليف",
+        galBeforeAfter: "قبل وبعد",
+        galProducts: "منتجات مستعملة",
+        galCars: "السيارات",
+        galVideos: "فيديوهات وريلز",
+        reviewsBadge: "ثقة عملائنا",
+        reviewsTitle: "آراء وتقييمات العملاء",
+        addReviewBtn: "أضف تقييمك",
+        whyTitle: "لماذا يختار العملاء أفشورا (AFSHORA)؟",
+        why1Title: "فريق محترف ومدرب",
+        why1Desc: "عمالة متخصصة في فك وتركيب وتغليف الأثاث بعناية فائقة دون أي خدوش.",
+        why2Title: "سرعة والتزام بالمواعيد",
+        why2Desc: "نصل إليك في الوقت المحدد مع استجابة فورية عبر واتساب والاتصال.",
+        why3Title: "أسعار شفافة وتنافسية",
+        why3Desc: "عروض أسعار واضحة بدون رسوم خفية، وتقييم عادل عند شراء المستعمل.",
+        why4Title: "حلول شاملة ومتنوعة",
+        why4Desc: "من النقل والتغليف إلى سوق المستعمل وتأجير السيارات في مكان واحد.",
+        areasTitle: "مناطق تغطية خدماتنا",
+        areasSubtitle: "نغطي جميع أحياء الأحساء والهفوف والدمام والرياض، مع توفر النقل بين مدن المملكة حسب التوفر.",
+        areaAhsa: "الأحساء",
+        areaHofuf: "الهفوف",
+        areaDammam: "الدمام",
+        areaRiyadh: "الرياض",
+        areaKsa: "جميع مناطق المملكة",
+        contactBadge: "من نحن وتواصل معنا",
+        aboutTitle: "مؤسسة أفشورا (AFSHORA)",
+        aboutDesc: "نحن مؤسسة رائدة في الأحساء والهفوف نقدم خدمات نقل الأثاث والمكاتب والتغليف الاحترافي، بالإضافة إلى منصة موثوقة لبيع وشراء الأثاث والأجهزة المستعملة والسكراب وخدمة تأجير السيارات. هدفنا راحتك وتوفير وقتك بأعلى جودة.",
+        contactPhoneLabel: "اتصال مباشر",
+        contactWaLabel: "محادثة واتساب فورية",
+        contactEmailLabel: "البريد الإلكتروني",
+        contactLocLabel: "الموقع",
+        formTitle: "أرسل طلبك أو استفسارك",
+        formSubtitle: "املأ البيانات أدناه وسيتم تحويل طلبك مباشرة إلى واتساب لخدمتك فوراً.",
+        labelName: "الاسم الكامل *",
+        phName: "اكتب اسمك",
+        labelPhone: "رقم الجوال *",
+        labelService: "اختر الخدمة *",
+        labelPhoto: "إرفاق صورة (اختياري — يمكنك إرسال الصور مباشرة داخل محادثة واتساب)",
+        labelMessage: "تفاصيل الطلب *",
+        phMessage: "اكتب تفاصيل الموقع، نوع الأثاث، أو استفسارك...",
+        btnSendWa: "إرسال الطلب عبر واتساب",
+        footerDesc: "شريكك الموثوق في الأحساء والهفوف لخدمات نقل العفش والمكاتب، التغليف، بيع وشراء المستعمل والسكراب، وتأجير السيارات.",
+        footerQuickLinks: "روابط سريعة",
+        footerServices: "أبرز الخدمات",
+        footerCopy: "© 2026 AFSHORA (أفشورا). جميع الحقوق محفوظة.",
+        footerRegion: "الأحساء • الهفوف • المملكة العربية السعودية",
+        floatWa: "واتساب",
+        reviewApprovalNote: "سيتم نشر تقييمك في الموقع بعد مراجعة وموافقة الإدارة.",
+        labelReviewName: "الاسم (اختياري)",
+        labelRating: "التقييم *",
+        labelReviewText: "رأيك في خدماتنا *",
+        btnSubmitReview: "إرسال التقييم",
+        // Dynamic UI labels
+        currency: "ريال",
+        contactForPrice: "تواصل للسعر",
+        rentalRatesNote: "إيجار يومي • أسبوعي • شهري",
+        specialOfferBadge: "عرض خاص",
+        limitedOfferBadge: "عرض لفترة محدودة",
+        featuredBadge: "مميز",
+        newBadge: "جديد",
+        bestDealBadge: "أفضل صفقة",
+        viewDetails: "التفاصيل",
+        waOrder: "واتساب",
+        waServiceOrder: "اطلب عبر واتساب",
+        callBtn: "اتصال",
+        available: "متوفر",
+        sold: "تم البيع",
+        unavailable: "غير متوفر",
+        offerEnds: "ينتهي العرض:",
+        productIdLabel: "رقم المنتج:",
+        conditionLabel: "الحالة:",
+        categoryLabel: "الفئة:",
+        availLabel: "التوفر:",
+        dateAddedLabel: "تاريخ الإضافة:",
+        relatedProducts: "منتجات مشابهة",
+        daily: "يومي",
+        weekly: "أسبوعي",
+        monthly: "شهري",
+        seats: "مقاعد",
+        bookNow: "احجز الآن",
+        reviewToast: "شكراً لك! تم استلام تقييمك وسيظهر بعد موافقة الإدارة.",
+        waRedirectToast: "جاري فتح واتساب لإرسال تفاصيل طلبك..."
+      },
+      en: {
+        topLocation: "Al-Ahsa & Al-Hofuf, Saudi Arabia",
+        topWaText: "Chat on WhatsApp",
+        brandTagline: "Moving • Used Marketplace • Car Rental",
+        navHome: "Home",
+        navServices: "Services",
+        navOffers: "Offers",
+        navMarketplace: "Marketplace",
+        navWeBuy: "We Buy Used",
+        navCars: "Car Rental",
+        navGallery: "Gallery",
+        navReviews: "Reviews",
+        navContact: "Contact",
+        navWaBtn: "Book on WhatsApp",
+        heroBadge: "Your Trusted Partner in Al-Ahsa, Al-Hofuf & KSA",
+        heroTitle: 'Home & Office Moving, Used Marketplace & Car Rental — <span class="text-gold-light">Safe & Reliable</span>',
+        heroSubtitle: "At AFSHORA, we provide complete home and office shifting with safe packing, disassembly & setup, alongside buying/selling used furniture, appliances & scrap, plus modern car rentals at competitive rates.",
+        heroCtaWa: "Book via WhatsApp",
+        heroCtaMarket: "Marketplace",
+        callNow: "Call Now",
+        statMoves: "Completed Moves",
+        statSupport: "Instant Support",
+        statCoverage: "Al-Ahsa & KSA Coverage",
+        heroCard1Sub: "Safe Transit",
+        heroCard1Title: "Pro Packing & Setup",
+        heroCard2Sub: "Best Value",
+        heroCard2Title: "Instant Used Buying",
+        quickServices: "Moving Services",
+        quickFurniture: "Used Furniture",
+        quickElectronics: "Electronics",
+        quickScrap: "Scrap Buying",
+        quickOffers: "Special Offers",
+        quickCarRental: "Car Rental",
+        servicesBadge: "Our Core Services",
+        servicesTitle: "8 Professional Services Under One Roof",
+        servicesSubtitle: "Delivering moving, packing, used furniture/scrap trading, and car rental solutions across Al-Ahsa, Al-Hofuf, and Saudi Arabia.",
+        tabAllServices: "All Services (8)",
+        tabMoving: "Moving & Packing",
+        tabBuySell: "Used & Scrap Buy/Sell",
+        tabRental: "Car Rental",
+        slidersBadge: "Curated Selection",
+        slidersTitle: "Featured Products & Special Offers",
+        sliderFeatured: "Featured Products",
+        sliderNew: "New Arrivals",
+        sliderOffers: "Special Offers 🔥",
+        sliderDeals: "Best Deals",
+        marketBadge: "AFSHORA Marketplace",
+        marketTitle: "Used Products Marketplace",
+        marketSubtitle: "Search by product name or ID, filter by category, condition & availability — contact us on WhatsApp or call for pricing and orders.",
+        searchPlaceholder: "Search by name or Product ID (e.g. AF-101)...",
+        condAll: "All Conditions",
+        condNew: "New",
+        condExcellent: "Used - Excellent",
+        condGood: "Used - Good",
+        condRepair: "Needs Repair",
+        availAll: "All Availability",
+        resetFilters: "Reset",
+        catAll: "All",
+        catSofa: "Sofa",
+        catBedroom: "Bedroom",
+        catAppliances: "Appliances",
+        catElectronics: "Electronics",
+        catOffice: "Office",
+        catKitchenOther: "Kitchen & Other",
+        noProductsFound: "No products matched your search criteria.",
+        weBuyBadge: "Top Cash Offers",
+        weBuyTitle: "We Buy Used Furniture, Appliances & Scrap",
+        weBuySubtitle: "AFSHORA buys all types of used furniture, ACs, home appliances, aluminum, and scrap metal in Al-Ahsa & Al-Hofuf with fast valuation, instant cash, and doorstep pickup.",
+        weBuyCta: "Sell via WhatsApp (Send Photo)",
+        buyCard1Title: "Used Furniture",
+        buyCard1Desc: "Bedrooms, sofas, tables & chairs, wardrobes, office & kitchen furniture.",
+        buyCard2Title: "Appliances & ACs",
+        buyCard2Desc: "Split & window ACs, refrigerators, washing machines & home electronics.",
+        buyCard3Title: "Aluminum & Scrap",
+        buyCard3Desc: "Used aluminum, scrap metal, recyclable materials & unwanted items.",
+        carsBadge: "AFSHORA Fleet",
+        carsTitle: "Car Rental Service",
+        carsSubtitle: "Clean, modern vehicles for daily, weekly, and monthly rentals — instant WhatsApp booking with no online payment required.",
+        carAll: "All",
+        carSedan: "Sedan",
+        carSuv: "SUV",
+        carVan: "Cargo Van",
+        carModalTitle: "Car Rental Request Form",
+        carModalSub: "No online payment required — submit your booking directly via WhatsApp to confirm availability.",
+        labelSelectCar: "Selected Car *",
+        labelPickupDate: "Start Date *",
+        labelReturnDate: "Return Date *",
+        labelNotes: "Additional Notes",
+        phNotes: "Pickup location or any special requests...",
+        btnSubmitRent: "Send Booking via WhatsApp",
+        galleryBadge: "Our Work in Action",
+        galleryTitle: "Photo & Video Gallery",
+        gallerySubtitle: "Explore our packing quality, home & office moves, before & after setups, used items, and rental fleet.",
+        galAll: "All",
+        galHome: "Home Moving",
+        galOffice: "Office Moving",
+        galPacking: "Packing",
+        galBeforeAfter: "Before & After",
+        galProducts: "Used Products",
+        galCars: "Cars",
+        galVideos: "Videos / Reels",
+        reviewsBadge: "Customer Trust",
+        reviewsTitle: "Customer Reviews & Ratings",
+        addReviewBtn: "Add Your Review",
+        whyTitle: "Why Choose AFSHORA?",
+        why1Title: "Trained & Skilled Team",
+        why1Desc: "Experienced crew for careful disassembly, packing, and reassembly without damage.",
+        why2Title: "Fast & Punctual",
+        why2Desc: "On-time arrival with instant WhatsApp and phone responsiveness 24/7.",
+        why3Title: "Transparent Pricing",
+        why3Desc: "Clear quotes with zero hidden fees and fair cash valuation for used items.",
+        why4Title: "All-in-One Solution",
+        why4Desc: "From shifting and packing to used marketplace and car rentals in one place.",
+        areasTitle: "Our Service Areas",
+        areasSubtitle: "Serving all neighborhoods of Al-Ahsa, Al-Hofuf, Dammam & Riyadh, plus KSA-wide transport upon availability.",
+        areaAhsa: "Al-Ahsa",
+        areaHofuf: "Al-Hofuf",
+        areaDammam: "Dammam",
+        areaRiyadh: "Riyadh",
+        areaKsa: "KSA-Wide Transport",
+        contactBadge: "About Us & Contact",
+        aboutTitle: "AFSHORA Establishment",
+        aboutDesc: "A leading multi-service business in Al-Ahsa & Al-Hofuf specializing in home & office moving, packing, buying & selling used furniture, appliances & scrap, and car rental services.",
+        contactPhoneLabel: "Direct Phone Call",
+        contactWaLabel: "Instant WhatsApp Chat",
+        contactEmailLabel: "Email Address",
+        contactLocLabel: "Location",
+        formTitle: "Send an Inquiry or Request",
+        formSubtitle: "Fill out the details below to send your structured request directly via WhatsApp.",
+        labelName: "Full Name *",
+        phName: "Enter your name",
+        labelPhone: "Phone Number *",
+        labelService: "Select Service *",
+        labelPhoto: "Attach Photo (Optional — you can also send photos directly in WhatsApp chat)",
+        labelMessage: "Message / Details *",
+        phMessage: "Describe your location, items, or inquiry...",
+        btnSendWa: "Send Request via WhatsApp",
+        footerDesc: "Your trusted partner in Al-Ahsa & Al-Hofuf for home & office moving, packing, used furniture/scrap trading, and car rentals.",
+        footerQuickLinks: "Quick Links",
+        footerServices: "Core Services",
+        footerCopy: "© 2026 AFSHORA. All rights reserved.",
+        footerRegion: "Al-Ahsa • Al-Hofuf • Saudi Arabia",
+        floatWa: "WhatsApp",
+        reviewApprovalNote: "Your review will be published after admin approval.",
+        labelReviewName: "Name (Optional)",
+        labelRating: "Rating *",
+        labelReviewText: "Your Review *",
+        btnSubmitReview: "Submit Review",
+        // Dynamic UI labels
+        currency: "SAR",
+        contactForPrice: "Contact for Price",
+        rentalRatesNote: "Daily • Weekly • Monthly Rental",
+        specialOfferBadge: "Special Offer",
+        limitedOfferBadge: "Limited Offer",
+        featuredBadge: "Featured",
+        newBadge: "New",
+        bestDealBadge: "Best Deal",
+        viewDetails: "Details",
+        waOrder: "WhatsApp",
+        waServiceOrder: "Order on WhatsApp",
+        callBtn: "Call",
+        available: "Available",
+        sold: "Sold",
+        unavailable: "Unavailable",
+        offerEnds: "Offer ends:",
+        productIdLabel: "Product ID:",
+        conditionLabel: "Condition:",
+        categoryLabel: "Category:",
+        availLabel: "Availability:",
+        dateAddedLabel: "Date Added:",
+        relatedProducts: "Related Products",
+        daily: "Daily",
+        weekly: "Weekly",
+        monthly: "Monthly",
+        seats: "Seats",
+        bookNow: "Book Now",
+        reviewToast: "Thank you! Your review was submitted and will appear after admin approval.",
+        waRedirectToast: "Opening WhatsApp with your request details..."
+      }
+    };
+
+    /* =====================================================================
+       DATA: 8 CORE SERVICES
+       ===================================================================== */
+    const SERVICES = [
+      {
+        id: "srv-home",
+        group: "moving",
+        icon: "fa-house-chimney",
+        title: { ar: "نقل الأثاث المنزلي", en: "Home Moving" },
+        desc: {
+          ar: "نقل غرف النوم، الكنب، الطاولات، الدواليب والأجهزة للشقق والمنازل والفلل بأمان تام.",
+          en: "Safe apartment, house & villa relocation for bedrooms, sofas, cabinets & appliances."
+        },
+        points: {
+          ar: ["تغليف آمن وتحميل وتنزيل", "فك وإعادة تركيب الأثاث", "ترتيب المنزل الجديد"],
+          en: ["Safe packing & loading", "Disassembly & reassembly", "Unpacking & room setup"]
+        }
+      },
+      {
+        id: "srv-office",
+        group: "moving",
+        icon: "fa-building",
+        title: { ar: "نقل المكاتب والمحلات", en: "Office & Commercial Moving" },
+        desc: {
+          ar: "نقل المكاتب، الكراسي، محطات العمل، أجهزة الكمبيوتر، الطابعات والملفات للشركات والمحلات.",
+          en: "Relocating desks, workstations, computers, printers, files & commercial shops."
+        },
+        points: {
+          ar: ["حماية الأجهزة والملفات", "نقل المحلات والمشاريع", "إعادة ترتيب المكتب الجديد"],
+          en: ["IT & file protection", "Shop & business moves", "Organized office setup"]
+        }
+      },
+      {
+        id: "srv-transport",
+        group: "moving",
+        icon: "fa-truck-fast",
+        title: { ar: "خدمات النقل والشحن", en: "Transport & Shipping" },
+        desc: {
+          ar: "نقل الأثاث والبضائع التجارية داخل الأحساء والهفوف، وإلى جميع مناطق المملكة حسب التوفر.",
+          en: "Local transport in Al-Ahsa & Al-Hofuf for home, office & commercial cargo, plus KSA-wide."
+        },
+        points: {
+          ar: ["نقل محلي في الأحساء والهفوف", "شحن البضائع والمعدات التجارية", "نقل بين مدن المملكة"],
+          en: ["Fast Al-Ahsa & Al-Hofuf transit", "Commercial cargo delivery", "Inter-city KSA transport"]
+        }
+      },
+      {
+        id: "srv-packing",
+        group: "moving",
+        icon: "fa-boxes-packing",
+        title: { ar: "التغليف والفك والتركيب والترتيب", en: "Packing, Unpacking & Arrangement" },
+        desc: {
+          ar: "تغليف احترافي لحماية الأثاث والزجاج أثناء النقل مع فك التغليف وترتيب المنزل أو المكتب.",
+          en: "Protective wrapping during transit, unpacking, furniture setup & full room organizing."
+        },
+        points: {
+          ar: ["مواد تغليف عالية الجودة", "حماية ضد الخدش والكسر", "تنظيم وتنسيق المساحات"],
+          en: ["Premium wrapping materials", "Scratch & damage protection", "Post-move arrangement"]
+        }
+      },
+      {
+        id: "srv-used-furniture",
+        group: "marketplace",
+        icon: "fa-couch",
+        title: { ar: "شراء وبيع الأثاث المستعمل", en: "Buying & Selling Used Furniture" },
+        desc: {
+          ar: "شراء وبيع الكنب، غرف النوم، الأسرّة والمراتب، الطاولات، الدواليب، أثاث المكاتب والمطابخ.",
+          en: "Buying & selling sofas, bedrooms, beds, tables, wardrobes, office & kitchen furniture."
+        },
+        points: {
+          ar: ["تقييم فوري وأسعار عادلة", "أثاث منزلي ومكتبي نظيف", "استلام وتوصيل سريع"],
+          en: ["Instant fair valuation", "Clean home & office items", "Quick pickup & delivery"]
+        }
+      },
+      {
+        id: "srv-used-electronics",
+        group: "marketplace",
+        icon: "fa-snowflake",
+        title: { ar: "شراء وبيع الأجهزة الكهربائية والإلكترونيات", en: "Used Appliances & Electronics" },
+        desc: {
+          ar: "بيع وشراء المكيفات، الثلاجات، الغسالات، الأفران وجميع الأجهزة الكهربائية والإلكترونية.",
+          en: "Trading used ACs, refrigerators, washing machines & household electronics."
+        },
+        points: {
+          ar: ["مكيفات وثلاجات وغسالات", "أجهزة مفحوصة وجاهزة", "شراء فوري من موقعك"],
+          en: ["ACs, fridges & washers", "Tested & ready devices", "Doorstep cash purchase"]
+        }
+      },
+      {
+        id: "srv-scrap",
+        group: "marketplace",
+        icon: "fa-recycle",
+        title: { ar: "شراء الألمنيوم والسكراب", en: "Aluminum & Scrap Buying" },
+        desc: {
+          ar: "شراء الألمنيوم المستعمل، المعادن والسكراب وجمع المواد القابلة لإعادة التدوير بأفضل الأسعار.",
+          en: "Buying used aluminum, scrap metal, recyclable materials & items with resale value."
+        },
+        points: {
+          ar: ["شراء الألمنيوم والنحاس والحديد", "إزالة ونقل فوري للمخلفات", "دفع نقدي مباشر"],
+          en: ["Aluminum & metal scrap", "Fast pickup & clearance", "Instant cash payment"]
+        }
+      },
+      {
+        id: "srv-car-rental",
+        group: "rental",
+        icon: "fa-car-side",
+        title: { ar: "تأجير السيارات", en: "Car Rental" },
+        desc: {
+          ar: "تصفح السيارات المتوفرة بموديلات حديثة للإيجار اليومي أو الأسبوعي أو الشهري بحجز فوري عبر واتساب.",
+          en: "Modern sedans, SUVs & cargo vans for daily, weekly, or monthly rentals via WhatsApp."
+        },
+        points: {
+          ar: ["سيارات اقتصادية وعائلية وفان", "أسعار يومية وأسبوعية وشهرية", "حجز سريع عبر واتساب"],
+          en: ["Sedans, SUVs & cargo vans", "Daily/Weekly/Monthly rates", "Direct WhatsApp booking"]
+        }
+      }
+    ];
+
+    /* =====================================================================
+       DATA: MARKETPLACE PRODUCTS (12 Curated Items across all categories)
+       ===================================================================== */
+    const CATEGORY_LABELS = {
+      sofa: { ar: "كنب ومجالس", en: "Sofa" },
+      bedroom: { ar: "غرف نوم", en: "Bedroom" },
+      appliances: { ar: "أجهزة منزلية", en: "Appliances" },
+      electronics: { ar: "إلكترونيات", en: "Electronics" },
+      office: { ar: "أثاث مكتبي", en: "Office" },
+      kitchen: { ar: "مطابخ وأخرى", en: "Kitchen & Other" }
+    };
+
+    const PRODUCTS = [
+      {
+        id: "AF-101",
+        category: "sofa",
+        name: { ar: "طقم كنب زاوية فاخر 7 مقاعد", en: "Luxury 7-Seater L-Shape Sofa Set" },
+        desc: {
+          ar: "طقم كنب زاوية بحالة شبه جديدة مع قماش مخملي سهل التنظيف ووسائد مريحة، مناسب لغرف المعيشة والمجالس.",
+          en: "Near-new L-shape corner sofa with easy-clean velvet fabric and plush cushions, ideal for living rooms."
+        },
+        price: 1850,
+        oldPrice: 2400,
+        offerEndDate: "2026-12-15",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-20",
+        featured: true,
+        isNew: true,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-102",
+        category: "bedroom",
+        name: { ar: "غرفة نوم ماستر خشب طبيعي كاملة", en: "Complete Solid Wood Master Bedroom Set" },
+        desc: {
+          ar: "غرفة نوم كاملة تشمل سرير كينج مع مرتبة طبية، دولاب 6 أبواب، تسريحة بمرآة و2 كومودينا بحالة ممتازة.",
+          en: "Full master bedroom including king bed with orthopedic mattress, 6-door wardrobe, dresser & 2 nightstands."
+        },
+        price: 2600,
+        oldPrice: 3200,
+        offerEndDate: "2026-12-10",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-18",
+        featured: true,
+        isNew: false,
+        specialOffer: true,
+        bestDeal: false,
+        images: [
+          "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-103",
+        category: "appliances",
+        name: { ar: "مكيف سبليت جري 24000 وحدة إنفرتر", en: "Gree Split AC 24,000 BTU Inverter" },
+        desc: {
+          ar: "مكيف سبليت بارد قوي جداً وموفر للطاقة، مفحوص ومغسول وجاهز للتركيب مع الريموت الأصلي.",
+          en: "Powerful energy-saving cooling split AC, fully serviced and tested, ready for installation with original remote."
+        },
+        price: 1350,
+        oldPrice: 1750,
+        offerEndDate: "2026-12-20",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-22",
+        featured: true,
+        isNew: true,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1631545806609-c2f4f2b35d28?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-104",
+        category: "appliances",
+        name: { ar: "ثلاجة سامسونج بابين ستانلس ستيل", en: "Samsung Double-Door Stainless Fridge" },
+        desc: {
+          ar: "ثلاجة سامسونج 18 قدم تبريد بالبخار، نظيفة جداً من الداخل والخارج وتعمل بكفاءة عالية.",
+          en: "Samsung 18 cu.ft frost-free stainless steel refrigerator, spotless interior and excellent cooling."
+        },
+        price: 1450,
+        oldPrice: null,
+        conditionKey: "good",
+        condition: { ar: "مستعمل — جيد", en: "Used - Good" },
+        availability: "available",
+        dateAdded: "2026-11-21",
+        featured: true,
+        isNew: true,
+        specialOffer: false,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-105",
+        category: "office",
+        name: { ar: "مكتب مدير تنفيذي مع كرسي جلد", en: "Executive Manager Desk with Leather Chair" },
+        desc: {
+          ar: "مكتب إداري واسع مقاس 180 سم مع وحدة أدراج جانبية وكرسي جلد دوار مريح، مناسب للمكاتب والشركات.",
+          en: "Spacious 180cm executive office desk with side drawer cabinet and ergonomic leather swivel chair."
+        },
+        price: 980,
+        oldPrice: 1300,
+        offerEndDate: "2026-12-12",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-19",
+        featured: true,
+        isNew: false,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-106",
+        category: "appliances",
+        name: { ar: "غسالة إل جي أوتوماتيك 9 كيلو أمامية", en: "LG 9kg Front-Load Automatic Washer" },
+        desc: {
+          ar: "غسالة أوتوماتيك بنظام الدفع المباشر الهادئ، برامج غسيل متعددة وبحالة نظيفة ومفحوصة.",
+          en: "Direct-drive quiet automatic washing machine with multiple wash cycles, thoroughly inspected."
+        },
+        price: 1100,
+        oldPrice: 1400,
+        offerEndDate: "2026-12-18",
+        conditionKey: "good",
+        condition: { ar: "مستعمل — جيد", en: "Used - Good" },
+        availability: "available",
+        dateAdded: "2026-11-23",
+        featured: false,
+        isNew: true,
+        specialOffer: true,
+        bestDeal: false,
+        images: [
+          "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-107",
+        category: "kitchen",
+        name: { ar: "طقم خزائن مطبخ ألمنيوم مودرن", en: "Modern Aluminum Kitchen Cabinet Set" },
+        desc: {
+          ar: "مطبخ ألمنيوم متكامل مقاوم للرطوبة مع سطح رخام صناعي وحوض ستانلس، نظيف وجاهز للتركيب.",
+          en: "Moisture-resistant aluminum kitchen cabinets with marble countertop and stainless sink."
+        },
+        price: 1950,
+        oldPrice: 2500,
+        offerEndDate: "2026-12-14",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-17",
+        featured: true,
+        isNew: false,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-108",
+        category: "office",
+        name: { ar: "محطة عمل مكتبية لـ 4 موظفين", en: "4-Person Office Workstation Cluster" },
+        desc: {
+          ar: "محطة عمل متكاملة مع فواصل صوتية ومخارج كهرباء وأدراج، مثالية للشركات الناشئة والمكاتب.",
+          en: "Complete 4-desk workstation with acoustic partitions, cable trays & storage pedestals."
+        },
+        price: 2200,
+        oldPrice: null,
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-15",
+        featured: false,
+        isNew: true,
+        specialOffer: false,
+        bestDeal: false,
+        images: [
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-109",
+        category: "sofa",
+        name: { ar: "طاولة طعام رخام مع 6 كراسي", en: "Marble Dining Table with 6 Chairs" },
+        desc: {
+          ar: "طاولة طعام أنيقة بسطح رخامي فاخر و6 كراسي مبطنة مريحة بحالة ممتازة جداً.",
+          en: "Elegant marble-top dining table complete with 6 upholstered comfort chairs in excellent condition."
+        },
+        price: 1600,
+        oldPrice: 2100,
+        offerEndDate: "2026-12-25",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-24",
+        featured: true,
+        isNew: true,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-110",
+        category: "electronics",
+        name: { ar: "شاشة سمارت 65 بوصة 4K UHD", en: "65-Inch 4K UHD Smart LED TV" },
+        desc: {
+          ar: "شاشة ذكية بدقة 4K تدعم يوتيوب ونتفلكس، ألوان واضحة وبدون أي خدوش مع الحامل الجداري.",
+          en: "Crystal-clear 65-inch 4K Smart TV supporting YouTube & Netflix, scratch-free with wall mount."
+        },
+        price: 1250,
+        oldPrice: null,
+        conditionKey: "new",
+        condition: { ar: "جديد", en: "New" },
+        availability: "available",
+        dateAdded: "2026-11-25",
+        featured: true,
+        isNew: true,
+        specialOffer: false,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-111",
+        category: "kitchen",
+        name: { ar: "سجادة صالة تركية فاخرة 3×4 متر", en: "Luxury Turkish Living Room Carpet 3x4m" },
+        desc: {
+          ar: "سجادة تركية ناعمة ومغسولة بالبخار، ألوان هادئة تناسب المجالس والصالات الحديثة.",
+          en: "Soft steam-cleaned Turkish carpet in neutral tones, perfect for modern living spaces."
+        },
+        price: 420,
+        oldPrice: 600,
+        offerEndDate: "2026-12-19",
+        conditionKey: "excellent",
+        condition: { ar: "مستعمل — ممتاز", en: "Used - Excellent" },
+        availability: "available",
+        dateAdded: "2026-11-16",
+        featured: false,
+        isNew: true,
+        specialOffer: true,
+        bestDeal: true,
+        images: [
+          "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "AF-112",
+        category: "kitchen",
+        name: { ar: "فرن غاز 5 عيون إيطالي ستانلس", en: "5-Burner Italian Stainless Gas Cooker" },
+        desc: {
+          ar: "فرن غاز كامل أمان مع شواية ومروحة، تم بيعه مؤخراً كعينة لجودة منتجاتنا.",
+          en: "Full-safety 5-burner stainless gas stove with grill and fan."
+        },
+        price: 750,
+        oldPrice: null,
+        conditionKey: "repair",
+        condition: { ar: "يحتاج صيانة", en: "Needs Repair" },
+        availability: "sold",
+        dateAdded: "2026-11-10",
+        featured: false,
+        isNew: false,
+        specialOffer: false,
+        bestDeal: false,
+        images: [
+          "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       DATA: CAR RENTAL FLEET
+       ===================================================================== */
+    const CARS = [
+      {
+        id: "CAR-01",
+        type: "sedan",
+        name: { ar: "تويوتا كامري 2024", en: "Toyota Camry 2024" },
+        year: 2024,
+        seats: 5,
+        transmission: { ar: "أوتوماتيك", en: "Automatic" },
+        fuel: { ar: "بنزين / هايبرد", en: "Petrol / Hybrid" },
+        daily: 180,
+        weekly: 1150,
+        monthly: 3800,
+        available: true,
+        image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "CAR-02",
+        type: "sedan",
+        name: { ar: "هيونداي إلنترا 2023", en: "Hyundai Elantra 2023" },
+        year: 2023,
+        seats: 5,
+        transmission: { ar: "أوتوماتيك", en: "Automatic" },
+        fuel: { ar: "بنزين", en: "Petrol" },
+        daily: 135,
+        weekly: 850,
+        monthly: 2900,
+        available: true,
+        image: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "CAR-03",
+        type: "suv",
+        name: { ar: "كيا سبورتاج 2024 SUV", en: "Kia Sportage 2024 SUV" },
+        year: 2024,
+        seats: 5,
+        transmission: { ar: "أوتوماتيك", en: "Automatic" },
+        fuel: { ar: "بنزين", en: "Petrol" },
+        daily: 220,
+        weekly: 1400,
+        monthly: 4600,
+        available: true,
+        image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "CAR-04",
+        type: "van",
+        name: { ar: "تويوتا هايس فان نقل بضائع", en: "Toyota Hiace Cargo Van" },
+        year: 2023,
+        seats: 3,
+        transmission: { ar: "عادي / أوتوماتيك", en: "Manual / Auto" },
+        fuel: { ar: "ديزل", en: "Diesel" },
+        daily: 240,
+        weekly: 1500,
+        monthly: 4900,
+        available: true,
+        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "CAR-05",
+        type: "suv",
+        name: { ar: "جي إم سي يوكن 2024 عائلي", en: "GMC Yukon 2024 Family SUV" },
+        year: 2024,
+        seats: 8,
+        transmission: { ar: "أوتوماتيك", en: "Automatic" },
+        fuel: { ar: "بنزين", en: "Petrol" },
+        daily: 420,
+        weekly: 2700,
+        monthly: 8900,
+        available: true,
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "CAR-06",
+        type: "sedan",
+        name: { ar: "نيسان صني 2024 اقتصادية", en: "Nissan Sunny 2024 Economy" },
+        year: 2024,
+        seats: 5,
+        transmission: { ar: "أوتوماتيك", en: "Automatic" },
+        fuel: { ar: "بنزين", en: "Petrol" },
+        daily: 110,
+        weekly: 700,
+        monthly: 2300,
+        available: false,
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    /* =====================================================================
+       DATA: GALLERY ITEMS
+       ===================================================================== */
+    const GALLERY_ITEMS = [
+      { id: 1, cat: "home", type: "image", caption: { ar: "نقل أثاث فيلا كاملة في الهفوف", en: "Full Villa Moving in Al-Hofuf" }, src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, cat: "packing", type: "image", caption: { ar: "تغليف احترافي للأثاث والكراتين", en: "Professional Furniture & Box Packing" }, src: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, cat: "office", type: "image", caption: { ar: "نقل وترتيب مكاتب شركة في الأحساء", en: "Corporate Office Relocation in Al-Ahsa" }, src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, cat: "before-after", type: "image", caption: { ar: "ترتيب وتنسيق غرفة المعيشة بعد النقل", en: "Living Room Setup After Relocation" }, src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, cat: "products", type: "image", caption: { ar: "تشكيلة أثاث مستعمل نظيف ومفحوص", en: "Clean Inspected Used Furniture" }, src: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, cat: "cars", type: "image", caption: { ar: "أسطول سيارات أفشورا الحديثة للتأجير", en: "AFSHORA Modern Car Rental Fleet" }, src: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80" },
+      { id: 7, cat: "videos", type: "video", caption: { ar: "ريلز: تغليف وتحميل آمن خلال ساعتين", en: "Reel: Safe Packing & Loading in 2 Hours" }, src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" },
+      { id: 8, cat: "before-after", type: "image", caption: { ar: "تسليم مكتب جاهز ومرتب بالكامل", en: "Turnkey Organized Office Handover" }, src: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    /* =====================================================================
+       DATA: VERIFIED CUSTOMER REVIEWS
+       ===================================================================== */
+    const REVIEWS = [
+      {
+        name: { ar: "خالد العتيبي", en: "Khalid Al-Otaibi" },
+        service: { ar: "نقل منزل — الهفوف", en: "Home Moving — Al-Hofuf" },
+        rating: 5,
+        date: "2026-11-18",
+        comment: {
+          ar: "ما شاء الله فريق قمة في الاحترافية، فكوا وركبوا غرف النوم والمكيفات بدون أي خدش وبأسرع وقت. أنصح بالتعامل مع أفشورا.",
+          en: "Outstanding and professional team! They disassembled and reassembled our bedrooms and ACs without a single scratch. Highly recommend AFSHORA."
+        }
+      },
+      {
+        name: { ar: "سارة الدوسري", en: "Sarah Al-Dosari" },
+        service: { ar: "سوق الأثاث المستعمل", en: "Used Furniture Marketplace" },
+        rating: 5,
+        date: "2026-11-14",
+        comment: {
+          ar: "اشتريت طقم كنب وطاولة طعام من سوق المستعمل، النظافة والجودة كأنها جديدة والتوصيل بنفس اليوم عبر واتساب.",
+          en: "Bought a sofa set and dining table from their marketplace. Cleanliness and quality felt brand new, with same-day delivery via WhatsApp."
+        }
+      },
+      {
+        name: { ar: "محمد القحطاني", en: "Mohammed Al-Qahtani" },
+        service: { ar: "نقل مكتب — الأحساء", en: "Office Moving — Al-Ahsa" },
+        rating: 5,
+        date: "2026-11-05",
+        comment: {
+          ar: "نقلنا مكتبنا بالكامل مع أجهزة الكمبيوتر والملفات دون أي تأخير في العمل. تغليف ممتاز والتزام بالمواعيد.",
+          en: "Moved our entire office including computers and files with zero downtime. Excellent packing and very punctual."
+        }
+      },
+      {
+        name: { ar: "عمر الشمري", en: "Omar Al-Shammari" },
+        service: { ar: "تأجير سيارات", en: "Car Rental" },
+        rating: 4,
+        date: "2026-10-29",
+        comment: {
+          ar: "استأجرت كامري 2024 لمدة أسبوع، السيارة نظيفة جداً وإجراءات الحجز عبر واتساب كانت سهلة وسريعة.",
+          en: "Rented a 2024 Camry for a week. Very clean car and the WhatsApp booking process was super smooth and fast."
+        }
+      }
+    ];
+
+    /* =====================================================================
+       RENDERING FUNCTIONS
+       ===================================================================== */
+    function updateGlobalContactLinks() {
+      const generalMsg = currentLang === 'ar'
+        ? 'مرحباً أفشورا، أرغب في الاستفسار عن خدماتكم.'
+        : 'Hello AFSHORA, I would like to inquire about your services.';
+      const quoteMsg = currentLang === 'ar'
+        ? 'مرحباً أفشورا، أرغب في حجز خدمة أو الحصول على عرض سعر.'
+        : 'Hello AFSHORA, I would like to book a service or request a quote.';
+      const sellMsg = currentLang === 'ar'
+        ? 'مرحباً أفشورا، لدي أثاث/أجهزة مستعملة أو سكراب للبيع وأرغب بإرسال الصور للتقييم.'
+        : 'Hello AFSHORA, I have used furniture/appliances or scrap to sell and would like to send photos for valuation.';
+
+      document.querySelectorAll('.js-call-link').forEach(el => el.href = getCallUrl());
+      document.querySelectorAll('.js-display-phone').forEach(el => el.textContent = CONFIG.DISPLAY_PHONE);
+      document.querySelectorAll('.js-display-email').forEach(el => el.textContent = CONFIG.EMAIL);
+      document.querySelectorAll('.js-wa-general').forEach(el => {
+        el.href = getWhatsAppUrl(generalMsg);
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+      document.querySelectorAll('.js-wa-quote').forEach(el => {
+        el.href = getWhatsAppUrl(quoteMsg);
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+      document.querySelectorAll('.js-wa-sell').forEach(el => {
+        el.href = getWhatsAppUrl(sellMsg);
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+    }
+
+    // Services
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const t = I18N[currentLang];
+      const filtered = activeServiceTab === 'all'
+        ? SERVICES
+        : SERVICES.filter(s => s.group === activeServiceTab);
+
+      grid.innerHTML = filtered.map(srv => {
+        const waMsg = currentLang === 'ar'
+          ? `مرحباً أفشورا، أرغب في طلب خدمة: ${srv.title.ar}`
+          : `Hello AFSHORA, I would like to order service: ${srv.title.en}`;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-navy text-tealbrand-light flex items-center justify-center text-xl mb-4 shadow-sm">
+                <i class="fa-solid ${srv.icon}"></i>
+              </div>
+              <h3 class="text-lg font-extrabold text-navy mb-2">${srv.title[currentLang]}</h3>
+              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">${srv.desc[currentLang]}</p>
+              <ul class="space-y-1.5 mb-5">
+                ${srv.points[currentLang].map(pt => `
+                  <li class="flex items-center gap-2 text-xs text-slate-700 font-semibold">
+                    <i class="fa-solid fa-check text-tealbrand text-[10px]"></i>
+                    <span>${pt}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+              <a href="${getWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 bg-wa hover:bg-wa-dark text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>${t.waServiceOrder}</span>
+              </a>
+              <a href="${getCallUrl()}"
+                 class="bg-navy hover:bg-navy-light text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center transition" title="${t.callBtn}">
+                <i class="fa-solid fa-phone text-gold-light"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterServices(tab) {
+      activeServiceTab = tab;
+      document.querySelectorAll('.service-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-navy text-white shadow-sm'
+          : 'service-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-tealbrand';
+      });
+      renderServices();
+    }
+
+    // Product Card Template
+    function getAvailabilityBadge(status) {
+      const t = I18N[currentLang];
+      if (status === 'available') return { text: t.available, cls: 'bg-tealbrand text-white' };
+      if (status === 'sold') return { text: t.sold, cls: 'bg-slate-800 text-slate-200' };
+      return { text: t.unavailable, cls: 'bg-red-600 text-white' };
+    }
+
+    function createProductCardHTML(p, isSliderCard = false) {
+      const t = I18N[currentLang];
+      const availBadge = getAvailabilityBadge(p.availability);
+      const catLabel = CATEGORY_LABELS[p.category][currentLang];
+      const waMsg = currentLang === 'ar'
+        ? `مرحباً أفشورا، أرغب في الاستفسار عن السعر والتوفر للمنتج:\nالاسم: ${p.name.ar}\nرقم المنتج: ${p.id}`
+        : `Hello AFSHORA, I would like to ask about the price and availability of this product:\nName: ${p.name.en}\nProduct ID: ${p.id}`;
+
+      const widthClass = isSliderCard ? 'min-w-[275px] sm:min-w-[300px] max-w-[300px] snap-start shrink-0' : '';
+
+      // Promotional / Tag Badge (No numeric prices or % discounts when SHOW_PRICES is false)
+      let promoBadgeHTML = '';
+      if (p.specialOffer) {
+        promoBadgeHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-gold text-white shadow-sm"><i class="fa-solid fa-fire text-[10px]"></i> ${t.specialOfferBadge}</span>`;
+      } else if (p.bestDeal) {
+        promoBadgeHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-navy text-gold-light shadow-sm">${t.bestDealBadge}</span>`;
+      } else if (p.isNew) {
+        promoBadgeHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-tealbrand-dark text-white shadow-sm">${t.newBadge}</span>`;
+      } else if (p.featured) {
+        promoBadgeHTML = `<span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-navy/90 text-white shadow-sm">${t.featuredBadge}</span>`;
+      }
+
+      // Price Block controlled strictly by CONFIG.SHOW_PRICES
+      const priceSectionHTML = CONFIG.SHOW_PRICES
+        ? `<div class="flex items-baseline gap-2">
+             <span class="text-lg font-black text-navy">${p.price.toLocaleString()} <span class="text-xs font-bold">${t.currency}</span></span>
+             ${p.oldPrice ? `<span class="text-xs text-slate-400 line-through">${p.oldPrice.toLocaleString()} ${t.currency}</span>` : ''}
+           </div>`
+        : `<div class="inline-flex items-center gap-1.5 text-xs font-bold text-tealbrand-dark bg-tealbrand/10 px-3 py-1.5 rounded-lg">
+             <i class="fa-brands fa-whatsapp text-wa text-sm"></i>
+             <span>${t.contactForPrice}</span>
+           </div>`;
+
+      return `
+        <div class="${widthClass} bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-soft transition overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="relative h-52 overflow-hidden bg-slate-100 cursor-pointer" onclick="openProductModal('${p.id}')">
+              <img src="${p.images[0]}"
+                   onerror="this.src='https://placehold.co/600x400/0F172A/14B8A6?text=${p.id}'"
+                   alt="${p.name[currentLang]}"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 inset-x-3 flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${availBadge.cls} shadow-sm">${availBadge.text}</span>
+                ${promoBadgeHTML}
+              </div>
+              <span class="absolute bottom-2.5 rtl:right-2.5 ltr:left-2.5 px-2.5 py-0.5 rounded-md bg-navy/85 backdrop-blur-sm text-white text-[10px] font-bold">
+                ${p.id}
+              </span>
+              <span class="absolute bottom-2.5 rtl:left-2.5 ltr:right-2.5 px-2 py-0.5 rounded-md bg-white/90 text-navy text-[10px] font-bold">
+                ${catLabel}
+              </span>
+            </div>
+
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold mb-1.5">
+                <span class="text-gold-dark">${p.condition[currentLang]}</span>
+                <span class="text-slate-400">${p.dateAdded}</span>
+              </div>
+              <h3 onclick="openProductModal('${p.id}')" class="font-extrabold text-navy text-sm sm:text-base line-clamp-1 hover:text-tealbrand transition cursor-pointer mb-2">
+                ${p.name[currentLang]}
+              </h3>
+              ${p.offerEndDate && p.specialOffer ? `<p class="text-[11px] font-bold text-gold-dark mb-2"><i class="fa-regular fa-clock"></i> ${t.offerEnds} ${p.offerEndDate}</p>` : ''}
+
+              ${priceSectionHTML}
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex items-center gap-2">
+              <a href="${getWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 bg-wa hover:bg-wa-dark text-white font-bold text-xs py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>${t.waOrder}</span>
+              </a>
+              <a href="${getCallUrl()}"
+                 class="bg-navy hover:bg-navy-light text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1 transition" title="${t.callBtn}">
+                <i class="fa-solid fa-phone text-gold-light"></i>
+              </a>
+              <button type="button" onclick="openProductModal('${p.id}')"
+                      class="bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
+                ${t.viewDetails}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Sliders
+    function renderProductSlider() {
+      const track = document.getElementById('product-slider-track');
+      let list = PRODUCTS;
+      if (activeSliderTab === 'featured') list = PRODUCTS.filter(p => p.featured);
+      else if (activeSliderTab === 'new') list = PRODUCTS.filter(p => p.isNew);
+      else if (activeSliderTab === 'offers') list = PRODUCTS.filter(p => p.specialOffer);
+      else if (activeSliderTab === 'deals') list = PRODUCTS.filter(p => p.bestDeal);
+
+      track.innerHTML = list.map(p => createProductCardHTML(p, true)).join('');
+      track.scrollLeft = 0;
+    }
+
+    function switchSliderTab(tab) {
+      activeSliderTab = tab;
+      document.querySelectorAll('.slider-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.slider === tab;
+        btn.className = isActive
+          ? 'slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-navy text-white transition cursor-pointer'
+          : 'slider-tab-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+      });
+      renderProductSlider();
+    }
+
+    function jumpToOffers() {
+      switchSliderTab('offers');
+      document.getElementById('sliders').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function slideProducts(direction) {
+      const track = document.getElementById('product-slider-track');
+      const scrollAmount = 320;
+      const rtlMultiplier = currentLang === 'ar' ? -1 : 1;
+      track.scrollBy({ left: direction * scrollAmount * rtlMultiplier, behavior: 'smooth' });
+    }
+
+    function pauseSliderAutoplay() {
+      if (sliderAutoplayTimer) {
+        clearInterval(sliderAutoplayTimer);
+        sliderAutoplayTimer = null;
+      }
+    }
+
+    function startSliderAutoplay() {
+      pauseSliderAutoplay();
+      sliderAutoplayTimer = setInterval(() => {
+        const track = document.getElementById('product-slider-track');
+        if (!track) return;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (Math.abs(track.scrollLeft) >= maxScroll - 20) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          slideProducts(1);
+        }
+      }, 4500);
+    }
+
+    // Marketplace
+    function setMarketCategory(cat) {
+      activeMarketCategory = cat;
+      document.querySelectorAll('.market-cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? 'market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer'
+          : 'market-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+      });
+      renderMarketplace();
+    }
+
+    function jumpToMarketCategory(cat) {
+      setMarketCategory(cat);
+      document.getElementById('marketplace').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetMarketplaceFilters() {
+      document.getElementById('market-search').value = '';
+      document.getElementById('market-condition').value = 'all';
+      document.getElementById('market-availability').value = 'all';
+      setMarketCategory('all');
+    }
+
+    function renderMarketplace() {
+      const grid = document.getElementById('marketplace-grid');
+      const empty = document.getElementById('marketplace-empty');
+      const query = document.getElementById('market-search').value.trim().toLowerCase();
+      const condFilter = document.getElementById('market-condition').value;
+      const availFilter = document.getElementById('market-availability').value;
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeMarketCategory === 'all' ? true : p.category === activeMarketCategory;
+        const matchesCond = condFilter === 'all' ? true : p.conditionKey === condFilter;
+        const matchesAvail = availFilter === 'all' ? true : p.availability === availFilter;
+        const matchesQuery = !query ||
+          p.name.ar.toLowerCase().includes(query) ||
+          p.name.en.toLowerCase().includes(query) ||
+          p.id.toLowerCase().includes(query);
+        return matchesCat && matchesCond && matchesAvail && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(p => createProductCardHTML(p, false)).join('');
+      }
+    }
+
+    // Product Detail Modal
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const t = I18N[currentLang];
+      const availBadge = getAvailabilityBadge(p.availability);
+      const waMsg = currentLang === 'ar'
+        ? `مرحباً أفشورا، أرغب في الاستفسار عن السعر والتوفر للمنتج:\nالاسم: ${p.name.ar}\nرقم المنتج: ${p.id}`
+        : `Hello AFSHORA, I would like to inquire about the price and availability for:\nProduct: ${p.name.en}\nProduct ID: ${p.id}`;
+
+      const related = PRODUCTS.filter(item => item.category === p.category && item.id !== p.id).slice(0, 3);
+
+      const modalPriceHTML = CONFIG.SHOW_PRICES
+        ? `<div class="flex items-baseline gap-3">
+             <span class="text-2xl font-black text-tealbrand-dark">${p.price.toLocaleString()} ${t.currency}</span>
+             ${p.oldPrice ? `<span class="text-sm text-slate-400 line-through">${p.oldPrice.toLocaleString()} ${t.currency}</span>` : ''}
+           </div>`
+        : `<div class="inline-flex items-center gap-2 text-sm font-bold text-tealbrand-dark bg-tealbrand/10 px-4 py-2 rounded-xl w-fit">
+             <i class="fa-brands fa-whatsapp text-wa text-base"></i>
+             <span>${t.contactForPrice}</span>
+           </div>`;
+
+      document.getElementById('product-modal-body').innerHTML = `
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div class="rounded-2xl overflow-hidden bg-slate-100 h-64 sm:h-80">
+              <img id="modal-main-img" src="${p.images[0]}"
+                   onerror="this.src='https://placehold.co/600x400/0F172A/14B8A6?text=${p.id}'"
+                   class="w-full h-full object-cover" alt="${p.name[currentLang]}" />
+            </div>
+            ${p.images.length > 1 ? `
+              <div class="flex gap-2">
+                ${p.images.map(img => `
+                  <img src="${img}" onclick="document.getElementById('modal-main-img').src='${img}'"
+                       class="w-16 h-16 rounded-xl object-cover border-2 border-slate-200 hover:border-tealbrand cursor-pointer" />
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${availBadge.cls}">${availBadge.text}</span>
+                ${p.specialOffer ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gold/15 text-gold-dark"><i class="fa-solid fa-fire"></i> ${t.limitedOfferBadge}</span>` : ''}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-navy">${p.name[currentLang]}</h3>
+              ${modalPriceHTML}
+              <p class="text-sm text-slate-600 leading-relaxed">${p.desc[currentLang]}</p>
+
+              <div class="bg-slate-50 rounded-2xl p-4 space-y-2 text-xs sm:text-sm border border-slate-100">
+                <div class="flex justify-between"><span class="text-slate-500">${t.productIdLabel}</span><span class="font-bold text-navy">${p.id}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">${t.categoryLabel}</span><span class="font-bold text-navy">${CATEGORY_LABELS[p.category][currentLang]}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">${t.conditionLabel}</span><span class="font-bold text-navy">${p.condition[currentLang]}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">${t.availLabel}</span><span class="font-bold text-navy">${availBadge.text}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">${t.dateAddedLabel}</span><span class="font-bold text-navy">${p.dateAdded}</span></div>
+                ${p.offerEndDate && p.specialOffer ? `<div class="flex justify-between"><span class="text-slate-500">${t.offerEnds}</span><span class="font-bold text-gold-dark">${p.offerEndDate}</span></div>` : ''}
+              </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+              <a href="${getWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 bg-wa hover:bg-wa-dark text-white font-extrabold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-md transition">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>${t.waServiceOrder}</span>
+              </a>
+              <a href="${getCallUrl()}"
+                 class="bg-navy hover:bg-navy-light text-white font-bold px-5 py-3.5 rounded-xl flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-phone text-gold-light"></i>
+                <span>${t.callBtn}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        ${related.length > 0 ? `
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <h4 class="font-extrabold text-navy mb-3 text-sm">${t.relatedProducts}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${related.map(r => `
+                <div onclick="openProductModal('${r.id}')" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer transition">
+                  <img src="${r.images[0]}" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-navy truncate">${r.name[currentLang]}</p>
+                    <p class="text-[11px] font-bold text-tealbrand-dark">${CONFIG.SHOW_PRICES ? `${r.price} ${t.currency}` : t.contactForPrice}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+      openModal('product-modal');
+    }
+
+    // Car Rental
+    function filterCars(cat) {
+      activeCarCategory = cat;
+      document.querySelectorAll('.car-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.carcat === cat;
+        btn.className = isActive
+          ? 'car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer'
+          : 'car-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-tealbrand transition cursor-pointer';
+      });
+      renderCars();
+    }
+
+    function selectCarForBooking(carName) {
+      const select = document.getElementById('rent-car');
+      select.value = carName;
+      document.getElementById('car-booking-form-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('rent-name').focus();
+    }
+
+    function renderCars() {
+      const grid = document.getElementById('cars-grid');
+      const t = I18N[currentLang];
+      const filtered = activeCarCategory === 'all' ? CARS : CARS.filter(c => c.type === activeCarCategory);
+
+      grid.innerHTML = filtered.map(car => {
+        const waMsg = currentLang === 'ar'
+          ? `مرحباً أفشورا، أرغب في الاستفسار عن سعر وتوفر تأجير السيارة:\nالسيارة: ${car.name.ar}\nالموديل: ${car.year}`
+          : `Hello AFSHORA, I would like to ask about rental pricing and availability for:\nVehicle: ${car.name.en}\nYear: ${car.year}`;
+
+        const carRateHTML = CONFIG.SHOW_PRICES
+          ? `<div class="grid grid-cols-3 gap-2 border-y border-slate-100 py-3 text-center">
+               <div>
+                 <p class="text-[10px] text-slate-500 font-bold">${t.daily}</p>
+                 <p class="text-sm font-black text-navy">${car.daily} <span class="text-[10px]">${t.currency}</span></p>
+               </div>
+               <div class="border-x border-slate-100">
+                 <p class="text-[10px] text-slate-500 font-bold">${t.weekly}</p>
+                 <p class="text-sm font-black text-navy">${car.weekly} <span class="text-[10px]">${t.currency}</span></p>
+               </div>
+               <div>
+                 <p class="text-[10px] text-slate-500 font-bold">${t.monthly}</p>
+                 <p class="text-sm font-black text-tealbrand-dark">${car.monthly} <span class="text-[10px]">${t.currency}</span></p>
+               </div>
+             </div>`
+          : `<div class="border-y border-slate-100 py-3 flex items-center justify-between gap-2 text-xs">
+               <span class="font-bold text-slate-500">${t.rentalRatesNote}</span>
+               <span class="inline-flex items-center gap-1 font-extrabold text-tealbrand-dark bg-tealbrand/10 px-2.5 py-1 rounded-lg">
+                 <i class="fa-brands fa-whatsapp text-wa"></i> ${t.contactForPrice}
+               </span>
+             </div>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-100 shadow-card hover:shadow-soft transition overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-52 bg-slate-100 overflow-hidden">
+                <img src="${car.image}"
+                     onerror="this.src='https://placehold.co/600x400/0F172A/14B8A6?text=${encodeURIComponent(car.name.en)}'"
+                     alt="${car.name[currentLang]}"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 rtl:right-3 ltr:left-3 px-3 py-1 rounded-lg text-xs font-extrabold ${car.available ? 'bg-tealbrand text-white' : 'bg-slate-800 text-slate-200'}">
+                  ${car.available ? t.available : t.unavailable}
+                </span>
+                <span class="absolute top-3 rtl:left-3 ltr:right-3 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-navy/85 text-gold-light">
+                  ${car.year}
+                </span>
+              </div>
+
+              <div class="p-5">
+                <h3 class="text-lg font-extrabold text-navy mb-3">${car.name[currentLang]}</h3>
+                <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold text-slate-600 mb-4">
+                  <div class="bg-slate-50 rounded-xl p-2"><i class="fa-solid fa-users text-tealbrand block mb-1"></i>${car.seats} ${t.seats}</div>
+                  <div class="bg-slate-50 rounded-xl p-2"><i class="fa-solid fa-gears text-tealbrand block mb-1"></i>${car.transmission[currentLang]}</div>
+                  <div class="bg-slate-50 rounded-xl p-2"><i class="fa-solid fa-gas-pump text-tealbrand block mb-1"></i>${car.fuel[currentLang]}</div>
+                </div>
+
+                ${carRateHTML}
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 flex items-center gap-2">
+              <button type="button" onclick="selectCarForBooking('${car.name[currentLang]}')"
+                      class="flex-1 bg-navy hover:bg-navy-light text-white font-bold text-xs py-3 rounded-xl transition cursor-pointer">
+                ${t.bookNow}
+              </button>
+              <a href="${getWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer"
+                 class="bg-wa hover:bg-wa-dark text-white font-bold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center gap-1 transition" title="${t.waOrder}">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+              </a>
+              <a href="${getCallUrl()}"
+                 class="bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs py-3 px-3.5 rounded-xl flex items-center justify-center transition" title="${t.callBtn}">
+                <i class="fa-solid fa-phone text-gold-dark"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Populate car booking dropdown (respecting CONFIG.SHOW_PRICES)
+      const select = document.getElementById('rent-car');
+      const prevVal = select.value;
+      select.innerHTML = CARS.map(c => {
+        const label = CONFIG.SHOW_PRICES ? `${c.name[currentLang]} (${c.daily} ${t.currency}/${t.daily})` : `${c.name[currentLang]} (${c.year})`;
+        return `<option value="${c.name[currentLang]}">${label}</option>`;
+      }).join('');
+      if (prevVal && Array.from(select.options).some(o => o.value === prevVal)) {
+        select.value = prevVal;
+      }
+    }
+
+    function handleCarRentalSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rent-name').value.trim();
+      const phone = document.getElementById('rent-phone').value.trim();
+      const car = document.getElementById('rent-car').value;
+      const start = document.getElementById('rent-start').value;
+      const end = document.getElementById('rent-end').value;
+      const notes = document.getElementById('rent-notes').value.trim();
+
+      const msg = currentLang === 'ar'
+        ? `طلب تأجير سيارة من موقع أفشورا:\nالاسم: ${name}\nالجوال: ${phone}\nالسيارة: ${car}\nتاريخ الاستلام: ${start}\nتاريخ الإرجاع: ${end}\nملاحظات: ${notes || 'لا يوجد'}`
+        : `Car Rental Request from AFSHORA Website:\nName: ${name}\nPhone: ${phone}\nVehicle: ${car}\nStart Date: ${start}\nReturn Date: ${end}\nNotes: ${notes || 'None'}`;
+
+      showToast(I18N[currentLang].waRedirectToast);
+      window.open(getWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    }
+
+    // Gallery
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const items = activeGalleryCategory === 'all'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(g => g.cat === activeGalleryCategory);
+
+      grid.innerHTML = items.map(item => `
+        <div onclick="openLightbox(${item.id})" class="group relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3] cursor-pointer shadow-sm">
+          <img src="${item.src}"
+               onerror="this.src='https://placehold.co/600x450/0F172A/14B8A6?text=AFSHORA'"
+               alt="${item.caption[currentLang]}"
+               class="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-transparent to-transparent opacity-90 flex flex-col justify-end p-3 sm:p-4">
+            ${item.type === 'video' ? `
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-gold text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <i class="fa-solid fa-play text-lg"></i>
+              </div>
+            ` : ''}
+            <p class="text-white text-xs sm:text-sm font-bold line-clamp-2">${item.caption[currentLang]}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(cat) {
+      activeGalleryCategory = cat;
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.gcat === cat;
+        btn.className = isActive
+          ? 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white transition cursor-pointer'
+          : 'gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+      });
+      renderGallery();
+    }
+
+    function openLightbox(id) {
+      const item = GALLERY_ITEMS.find(g => g.id === id);
+      if (!item) return;
+      document.getElementById('lightbox-content').innerHTML = `
+        <div class="relative">
+          <img src="${item.src}" class="w-full max-h-[75vh] object-contain bg-black" alt="${item.caption[currentLang]}" />
+          <div class="p-4 sm:p-5 bg-navy text-white flex items-center justify-between gap-4">
+            <p class="font-bold text-sm sm:text-base">${item.caption[currentLang]}</p>
+            <a href="${getWhatsAppUrl(item.caption[currentLang])}" target="_blank" rel="noopener noreferrer" class="bg-wa hover:bg-wa-dark text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0">
+              <i class="fa-brands fa-whatsapp"></i> ${I18N[currentLang].floatWa}
+            </a>
+          </div>
+        </div>
+      `;
+      openModal('lightbox-modal');
+    }
+
+    // Reviews
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      grid.innerHTML = REVIEWS.map(r => `
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-gold text-sm">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+              <span class="text-[11px] text-slate-400 font-semibold">${r.date}</span>
+            </div>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">"${r.comment[currentLang]}"</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <p class="font-extrabold text-navy text-sm">${r.name[currentLang]}</p>
+            <p class="text-[11px] text-tealbrand-dark font-bold">${r.service[currentLang]}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      closeModal('review-modal');
+      e.target.reset();
+      showToast(I18N[currentLang].reviewToast, 'success');
+    }
+
+    // Contact Form
+    function populateInquiryServices() {
+      const select = document.getElementById('inq-service');
+      select.innerHTML = SERVICES.map(s => `<option value="${s.title[currentLang]}">${s.title[currentLang]}</option>`).join('');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const phone = document.getElementById('inq-phone').value.trim();
+      const service = document.getElementById('inq-service').value;
+      const photoInput = document.getElementById('inq-photo');
+      const photoName = photoInput.files && photoInput.files[0] ? photoInput.files[0].name : '';
+      const message = document.getElementById('inq-message').value.trim();
+
+      const waText = currentLang === 'ar'
+        ? `استفسار جديد من موقع أفشورا:\nالاسم: ${name}\nالجوال: ${phone}\nالخدمة: ${service}\nالتفاصيل: ${message}${photoName ? `\nصورة مرفقة: ${photoName} (سأرسلها الآن)` : ''}`
+        : `New Inquiry from AFSHORA Website:\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${message}${photoName ? `\nAttached Photo: ${photoName} (sending now)` : ''}`;
+
+      showToast(I18N[currentLang].waRedirectToast);
+      window.open(getWhatsAppUrl(waText), '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    }
+
+    /* =====================================================================
+       LANGUAGE SWITCHER WITH LOCALSTORAGE PERSISTENCE (DEFAULT: 'ar')
+       ===================================================================== */
+    function setLanguage(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'ar';
+
+      try {
+        localStorage.setItem('afshora_lang', currentLang);
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      // Update Segmented Switcher Active State
+      const btnAr = document.getElementById('btn-lang-ar');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (currentLang === 'ar') {
+        btnAr.className = 'px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-gold text-white shadow-sm';
+        btnEn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
+      } else {
+        btnEn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-gold text-white shadow-sm';
+        btnAr.className = 'px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-300 hover:text-white';
+      }
+
+      // Translate static text nodes
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      // Re-render dynamic sections in active language
+      updateGlobalContactLinks();
+      renderServices();
+      renderProductSlider();
+      renderMarketplace();
+      renderCars();
+      renderGallery();
+      renderReviews();
+      populateInquiryServices();
+    }
+
+    /* =====================================================================
+       INITIALIZE ON PAGE LOAD
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'ar';
+      try {
+        const stored = localStorage.getItem('afshora_lang');
+        if (stored === 'en' || stored === 'ar') savedLang = stored;
+      } catch (err) {
+        savedLang = 'ar';
+      }
+      setLanguage(savedLang);
+      startSliderAutoplay();
+    });
+  </script>
+</body>
+</html>
